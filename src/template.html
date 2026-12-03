@@ -120,7 +120,7 @@ h1.hero{font-size:44px;line-height:1.05}
 .week i{display:block;width:5px;height:5px;border-radius:50%;background:var(--edge)}
 .week i.l{width:7px;height:7px;background:#f8f7ff;box-shadow:0 0 6px #f8f7ff77}
 .week i.t{width:11px;height:11px;background:none;border:1px solid var(--line)}
-.tile.done{cursor:default}
+.tile.done{cursor:pointer}
 .ign{animation:ign .55s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes ign{0%{transform:scale(0)}60%{transform:scale(1.4)}100%{transform:scale(1)}}
 .bloom{animation:bloom .9s ease-out both}
@@ -271,6 +271,18 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 @keyframes gpulse{50%{box-shadow:0 0 0 1px #a9c4ffcc,0 0 40px #a9c4ff55}}
 .coach{transition:opacity .3s var(--eo)}.coach.below{opacity:1}
 @media (prefers-reduced-motion: reduce){.tile.guide{animation:none}}
+
+.screen.tn{padding-top:max(24px,calc(env(safe-area-inset-top) + 12px));padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.screen.tn .sky2{flex:1 1 auto;min-height:110px;height:auto;margin:8px var(--p) 0}
+.screen.tn .tiles{flex:none;padding:12px var(--p) 16px}
+.skyin{position:absolute;left:50%;top:0;width:342px;height:250px;transform-origin:50% 0;transform:translateX(-50%) scale(var(--k,1))}
+.screen.tn.n3 .tile{padding:12px 16px;gap:12px}
+.litc{white-space:pre;color:var(--soft)}
+@media (max-height:700px){.screen.tn .tile{padding:12px 16px;gap:10px}.screen.tn .thead h1{font-size:34px !important}}
+
+.screen.av>*{flex-shrink:0}
+.avsky{position:relative;margin:8px var(--p) 0;height:220px;border-radius:24px;background:radial-gradient(70% 60% at 50% 45%,#16203a,transparent 75%);box-shadow:0 0 0 1px var(--hair)}
+.avbar{display:flex;gap:6px}.avbar i{flex:1;height:6px;border-radius:3px;background:var(--edge)}.avbar i.l{background:#f8f7ff;box-shadow:0 0 8px #f8f7ff66}.avbar i.g{background:#e2d2a2;box-shadow:0 0 8px #e2d2a266}.avbar i.t{background:none;box-shadow:inset 0 0 0 1px var(--line)}
 </style>
 </head>
 <body>
@@ -596,14 +608,15 @@ function tonightHTML(mode, newFor) {
 <span class="skyl"><span class="cname">${c.replace('Corona Borealis','Corona B.')}</span><span class="ccount">${esc(h).toUpperCase()} · ${lit}/${C[c].pts.length}</span></span></button>`; }).join('');
   const tiles = S.chosen.map((h, i) => { const c = S.kept[h], lit = S.lit[h] || 0, done = !!S.today[h], guided = mode === 'first' && i === 0, paused = (S.paused || {})[h], fad = !done && S.fading[h], dbl = !done && mode === 'tonight' && doubleTonight();
     if (paused) return `<button class="tile paused" data-resume="${esc(h)}" aria-label="${esc(h)} is paused. Tap to resume"><span class="t1">${ico(hIcon(h))}<span class="nm">${esc(h)}<span class="meta">${c} · ${lit} of ${C[c].pts.length} · paused</span></span><span class="meta" style="color:var(--line)">Resume</span></span></button>`;
-    return `<button class="tile ${guided ? 'guide' : ''} ${done ? 'done' : ''} ${fad ? 'fading' : ''} ${dbl ? 'x2t' : ''}" data-tile="${esc(h)}" aria-label="${esc(h)}: ${done ? 'lit tonight' : 'hold to light tonight’s star, tap for details'}" style="${mode === 'first' && i === 0 ? 'z-index:3' : ''}">
+    return `<button class="tile ${guided ? 'guide' : ''} ${done ? 'done' : ''} ${fad ? 'fading' : ''} ${dbl ? 'x2t' : ''}" data-tile="${esc(h)}" aria-label="${esc(h)}: ${done ? 'lit tonight, tap for details' : 'hold to light tonight’s star, tap for details'}" style="${mode === 'first' && i === 0 ? 'z-index:3' : ''}">
 <span class="fill"></span><span class="t1">${ico(hIcon(h))}<span class="nm">${esc(h)}<span class="meta ${fad ? 'fd' : ''}">${fad ? 'Fading · light tonight' : `${c} · ${lit} of ${C[c].pts.length}`}${lit && lit < C[c].pts.length && need(h, lit) > 1 ? ` · next star ${S.charge[h] || 0}/${need(h, lit)} nights` : ''}</span></span>
 ${done ? svgI('<path d="M5 12.5l4.5 4.5L19 7.5"/>', '#f8f7ff', 18).replace('<svg ', '<svg class="chk" ') : (guided ? `<svg class="ring" aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="#3a4766" stroke-width="2"/><circle class="p" cx="13" cy="13" r="10" fill="none" stroke="#a9c4ff" stroke-width="2" stroke-linecap="round" stroke-dasharray="62.8" stroke-dashoffset="62.8" transform="rotate(-90 13 13)"/></svg>` : (dbl ? `<span class="x2">${STARI.replace('currentColor', '#e2d2a2')}×2</span>` : '<span class="meta">Hold</span>'))}</span>
 <span class="week">${'<i></i>'.repeat(6)}<i class="${done ? 'l' : 't'}"></i></span></button>`; }).join('');
-  return `<div class="thead"><span class="date">${nd.txt}${nd.late ? '<span class="chip">OPEN UNTIL 04:00</span>' : ''}</span><h1 style="font-size:40px;line-height:1">Tonight</h1></div>
-<section class="sky2" aria-label="Your sky" style="${mode === 'tonight' && (showBanner() || S.restNote) ? 'height:200px' : ''}"><svg aria-hidden="true" width="342" height="250" style="position:absolute;inset:0;overflow:visible">${grid}</svg>${consts}</section>${mode === 'tonight' && showBanner() && !S.restNote ? bannerHTML() : ''}<div class="tiles" id="tiles">${tiles}</div>`;
+  const litN = S.chosen.filter(h => S.today[h]).length;
+  return `<div class="thead"><span class="date">${nd.txt}${nd.late ? '<span class="chip">OPEN UNTIL 04:00</span>' : ''}${mode === 'tonight' && !S.hint ? `<span class="litc"> · ${litN} OF ${n} LIT</span>` : ''}</span><h1 style="font-size:40px;line-height:1">Tonight</h1></div>
+<section class="sky2" aria-label="Your sky"><div class="skyin"><svg aria-hidden="true" width="342" height="250" style="position:absolute;inset:0;overflow:visible">${grid}</svg>${consts}</div></section>${mode === 'tonight' && showBanner() && !S.restNote ? bannerHTML() : ''}<div class="tiles" id="tiles">${tiles}</div>`;
 }
-R.first = () => `<div class="screen first" style="padding-top:max(58px,env(safe-area-inset-top))">${tonightHTML('first')}<div class="dim"></div>
+R.first = () => `<div class="screen first tn n${S.chosen.length}">${tonightHTML('first')}<div class="dim"></div>
 <div class="coach" id="coach" style="top:0;opacity:0"><b id="cb">Press and hold ${esc(S.chosen[0] || "your habit")}</b><span class="small" id="cs" style="color:var(--soft)">Keep holding until the ring fills.</span></div></div>`;
 R.firstlit = () => { const h = S.chosen[0], c = S.kept[h];
   return `<div class="screen" style="padding-top:max(58px,env(safe-area-inset-top))">${tonightHTML('lit', h).split('<div class="tiles"')[0]}
@@ -639,9 +652,8 @@ const fadeSheet = h => { const c = S.kept[h], ks = [...Array(7)].map((_, i) => a
 <div style="padding:16px;border-radius:20px;background:var(--bg);box-shadow:0 0 0 1px var(--edge);display:flex;flex-direction:column;gap:16px"><div class="days7">${dots}</div><span class="meta" style="text-align:center">Rest days · ${restLeft(h)} of 2 left · reset on the 1st</span></div>
 <button class="btn" data-fadex="1" data-focus="${esc(h)}">Light ${esc(h)} now</button><button class="ghost" data-fadex="1">Not tonight</button></div>`; };
 let fadeFor = null;
-R.tonight = (newFor) => `<div class="screen" style="padding-top:max(58px,env(safe-area-inset-top))">${tonightHTML('tonight', newFor).replace('<div class="tiles"', restNoteHTML() + '<div class="tiles"')}
-${S.hint ? '' : `<p class="small" id="litline" style="padding:16px var(--p) 0;margin:0">${S.chosen.filter(h => S.today[h]).length} of ${S.chosen.length} lit tonight</p>`}
-${S.hint ? `<div class="hint" id="hint" style="top:${S.chosen.length < 3 ? 412 + S.chosen.length * 107 : 336}px"><i style="${S.chosen.length < 3 ? '' : 'order:2;transform:translateY(-6px) rotate(45deg)'}"></i><span>Tap a habit to see its sky<button aria-label="Dismiss hint" id="hintx">✕</button></span></div>` : ''}${tabs('Tonight')}</div>${S.welcome && !S.welcome.seen && doubleTonight() ? welcomeSheet() : ''}${fadeFor ? fadeSheet(fadeFor) : ''}`;
+R.tonight = (newFor) => `<div class="screen tn n${S.chosen.length}">${tonightHTML('tonight', newFor).replace('<div class="tiles"', restNoteHTML() + '<div class="tiles"')}
+${S.hint ? `<div class="hint" id="hint" style="top:0;opacity:0"><i style="order:2;transform:translateY(-6px) rotate(45deg)"></i><span>Tap a habit to see its sky<button aria-label="Dismiss hint" id="hintx">✕</button></span></div>` : ''}${tabs('Tonight')}</div>${S.welcome && !S.welcome.seen && doubleTonight() ? welcomeSheet() : ''}${fadeFor ? fadeSheet(fadeFor) : ''}`;
 const appTile = `<span class="apptile" style="background:none;box-shadow:none"><img src="data:image/png;base64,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" width="64" height="64" alt="" style="display:block;border-radius:15px"></span>`;
 const sheet = (title, body) => `<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${title}"><span class="grab"></span>
 <div style="display:flex;align-items:center;gap:16px">${appTile}<span style="font:500 26px/1.15 var(--disp)">${title}</span></div>${body}</div>`;
@@ -693,6 +705,30 @@ function atlasSheet(c) { const k = C[c], col = S.collected[c], lit = inSky(c), n
 <div style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><span class="kick" style="color:${col ? 'var(--gold)' : 'var(--muted)'}">${kick}</span><span style="font:400 34px/1.05 var(--card)">${c}</span>${col ? `<span style="font:italic 500 17px var(--disp);color:var(--soft)">${k.m}</span>` : ''}</div>${meta}</div>
 <p class="body" style="margin:0;text-align:center">${FACT[c] || ''}</p>
 <div style="display:flex;gap:8px">${col ? `<button class="btn2" id="sharecard" style="flex:1">Share card</button>` : ''}<button class="btn" data-close="1" style="flex:1">Done</button></div></div>`; }
+
+/* ---------- Atlas constellation view (full screen) ---------- */
+function openAtlas(c) { if (!C[c]) return; ATL.view = c; ATL.sel = null; go('aview'); }
+R.aview = () => { const c = ATL.view, k = C[c], n = k.pts.length, col = S.collected[c], h = col ? (S.collectedBy || {})[c] : S.chosen.find(x => S.kept[x] === c), lit = col ? n : (h ? (S.lit[h] || 0) : 0);
+  const state = col ? 'done' : (h ? 'prog' : 'none'), ds = col ? ((S.starDates || {})[c] || []) : (h ? (S.dates[h] || []) : []), nightsDone = col ? ((S.nightsFor || {})[c] || ds.filter(Boolean).length || n) : ds.filter(Boolean).length;
+  const nextTxt = h && !col ? (S.today[h] ? 'Next star tomorrow night' : 'Next star tonight') : '';
+  const hero = state === 'done' ? `<div style="display:flex;justify-content:center;padding-top:8px">${goldCard(c, 156)}</div>`
+    : `<div class="avsky"><span class="art" style="position:absolute;left:50%;top:22px;width:220px;height:176px;margin-left:-110px">${figure(c, 220, 176, lit, {scale:.9})}</span></div>`;
+  const kick = state === 'done' ? `Collected · ${col}` : state === 'prog' ? `In your sky · ${esc(h)}` : 'Not in your sky yet';
+  const bar = `<div class="avbar" role="img" aria-label="${lit} of ${n} stars lit">${k.pts.map((_, i) => `<i class="${i < lit ? (state === 'done' ? 'g' : 'l') : (i === lit && state === 'prog' ? 't' : '')}"></i>`).join('')}</div>`;
+  const stat = (v, l) => `<div class="stat"><span class="sv">${v}</span><span class="meta">${l}</span></div>`;
+  const stats = state === 'none' ? '' : `<section class="statcard" style="margin-top:24px"><div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 16px"><span class="kick" style="color:${state === 'done' ? 'var(--gold)' : 'var(--line)'}">${state === 'done' ? 'Complete' : 'Progress'}</span><span class="meta">${state === 'done' ? esc(h || '') : nextTxt}</span></div>
+<div style="padding:0 16px">${bar}</div><div style="display:flex">${stat(`${lit}/${n}`, 'Stars')}${stat(nightsDone, nightsDone === 1 ? 'Night' : 'Nights')}${stat(state === 'done' ? col.split(' ')[0] : Math.max(0, n - lit), state === 'done' ? col.split(' ').slice(1).join(' ') || 'Done' : 'To go')}</div></section>`;
+  const names = NAMES[c] || k.pts.map((_, i) => `Star ${i + 1}`);
+  const rows = names.map((nm, i) => { const on = i < lit, cl = STARS[(k.t || [])[i] || 2];
+    return `<li class="srow"><span class="sdot" style="${on ? `background:${state === 'done' ? '#e2d2a2' : cl};box-shadow:0 0 8px ${state === 'done' ? '#e2d2a2' : cl}` : 'border:1px dashed #a9c4ff88'}"></span><span style="flex:1;font-weight:500;color:${on ? 'var(--text)' : 'var(--soft)'}">${nm}</span><span class="meta" style="color:${!on && i === lit && state === 'prog' ? 'var(--line)' : 'var(--muted)'}">${on ? (ds[i] || '') : (i === lit && state === 'prog' ? (S.today[h] ? 'Tomorrow' : 'Tonight') : '')}</span></li>`; }).join('');
+  const none = state === 'none' ? `<p class="body" style="margin:16px var(--p) 0;text-align:center">It can turn up when you draw a card for a new habit, or after you finish a constellation.</p>` : '';
+  return `<div class="screen av" style="overflow:auto;padding-bottom:40px"><div class="top"><button class="iconbtn" data-go="atlas" aria-label="Back to Sky Atlas">${BACKI}</button><span class="meta" style="letter-spacing:.16em">${n} stars</span><span style="width:44px"></span></div>
+${hero}
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px var(--p) 0;text-align:center"><span class="kick" style="color:${state === 'done' ? 'var(--gold)' : state === 'prog' ? 'var(--line)' : 'var(--muted)'}">${kick}</span><h1 style="margin:0;font:400 38px/1.05 var(--card)">${c}</h1><span style="font:italic 500 18px var(--disp);color:var(--soft)">${k.m}</span></div>
+${stats}${none}
+<section style="padding:24px var(--p) 0"><h2 class="meta" style="margin:0 0 8px;letter-spacing:.16em">The stars</h2><ol style="margin:0;padding:0;list-style:none">${rows}</ol></section>
+<section style="padding:24px var(--p) 0"><h2 class="meta" style="margin:0 0 8px;letter-spacing:.16em">Did you know</h2><p class="body" style="margin:0">${FACT[c] || ''}</p></section>
+${state === 'done' ? `<div style="display:flex;gap:8px;padding:28px var(--p) 0"><button class="btn2" id="savecard" style="flex:1">Save image</button><button class="btn gilt" id="sharecard" style="flex:1">${STARI.replace('currentColor', '#e2d2a2')}Share card</button></div>` : ''}</div>`; };
 
 /* ---------- Add habit sheet ---------- */
 const ADD = {name: '', icon: null, time: '08:00', on: true};
@@ -784,7 +820,7 @@ let DLNS = null; try { window.claude && window.claude.use && window.claude.use('
 async function download(blob, name) { if (DLNS) { try { await DLNS.save({filename: name, data: blob}); return 'saved'; } catch(e) { if (e && e.code === 'declined') return 'declined'; logErr('downloads', e && (e.code || e)); } }
   anchorSave(blob, name); return 'saved'; }
 function anchorSave(blob, name) { const a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
-async function shareCard(saveOnly) { const h = S.completeFor || S.chosen[0], c = Object.keys(S.collectedBy || {}).reverse().find(x => S.collectedBy[x] === h) || S.kept[h];
+async function shareCard(saveOnly, cc) { const h0 = S.completeFor || S.chosen[0], c = cc || Object.keys(S.collectedBy || {}).reverse().find(x => S.collectedBy[x] === h0) || S.kept[h0], h = (S.collectedBy || {})[c] || h0;
   try { const blob = await cardPNG(h, c), name = `lumina-${c.toLowerCase().replace(/\s+/g, '-')}.png`, file = new File([blob], name, {type: 'image/png'});
     if (!saveOnly && navigator.canShare && navigator.canShare({files: [file]})) { try { await navigator.share({files: [file], title: c}); return; } catch(e) { if (e && e.name === 'AbortError') return; logErr('share', e); } }
     if (await download(blob, name) === 'declined') return; toast(saveOnly ? 'Card saved' : 'Sharing isn’t available here, so the card was saved'); }
@@ -829,7 +865,7 @@ function pickRestore() { const i = document.createElement('input'); i.type = 'fi
 /* ---------- render + events ---------- */
 function seed() { if (!S.chosen.length) { S.chosen = ['Exercise', 'Reading']; S.habits = []; } S.chosen.forEach((h, i) => { if (!S.kept[h]) { const pool = Object.keys(C).filter(c => !Object.values(S.kept).includes(c)); S.kept[h] = pool[i === 0 ? 0 : 0]; } }); }
 function go(s) {
-  if (['reminders','allow','sound','first','firstlit','install','iosrem','tonight','detail','atlas','add','settings','edit','del','layer','complete'].includes(s)) seed();
+  if (['reminders','allow','sound','first','firstlit','install','iosrem','tonight','detail','atlas','add','settings','edit','del','layer','complete','aview'].includes(s)) seed();
   if (s === 'tonight') rollover();
   if (s === 'draw' && !S.chosen.length) return;
   if (s === 'draw' && S.screen !== 'draw') { if (S.draw >= S.chosen.length) S.draw = 0; D = null; }
@@ -840,7 +876,11 @@ function go(s) {
 }
 let lastScreen = '';
 function render() { const fid = document.activeElement && document.activeElement.id; app.innerHTML = (R[S.screen] || R.welcome)(); if (fid === 'editname') { const i = $('#editname'); i && (i.focus(), i.setSelectionRange(i.value.length, i.value.length)); }
-  if (fid === 'addname') { const i = $('#addname'); i && (i.focus(), i.setSelectionRange(i.value.length, i.value.length)); } if (S.screen !== lastScreen && !REDUCED) { app.firstElementChild.classList.add('enter'); countUp(); } lastScreen = S.screen; bindHold(); if (S.screen === 'first') placeCoach(); if (S.screen === 'welcome' && !S.splashSeen) setTimeout(() => { S.splashSeen = true; save(); }, 3200); if (S.screen === 'draw' && D && !D.flipped && !D.dealt) { D.dealt = true; dealIn(); } }
+  if (fid === 'addname') { const i = $('#addname'); i && (i.focus(), i.setSelectionRange(i.value.length, i.value.length)); } if (S.screen !== lastScreen && !REDUCED) { app.firstElementChild.classList.add('enter'); countUp(); } lastScreen = S.screen; bindHold(); fitSky(); if (S.screen === 'first') placeCoach(); if (S.screen === 'tonight' && S.hint) placeHint(); if (S.screen === 'welcome' && !S.splashSeen) setTimeout(() => { S.splashSeen = true; save(); }, 3200); if (S.screen === 'draw' && D && !D.flipped && !D.dealt) { D.dealt = true; dealIn(); } }
+function fitSky() { app.querySelectorAll('.sky2 .skyin').forEach(el => { const box = el.parentElement, h = box.clientHeight, w = box.clientWidth; if (!h || !w) return; const k = Math.min(1, h / 250, w / 342); el.style.setProperty('--k', k.toFixed(3)); }); }
+function placeHint() { const hi = $('#hint'), tl = app.querySelector('.tiles'), sc = app.firstElementChild; if (!hi || !tl || !sc) return;
+  requestAnimationFrame(() => { const sr = sc.getBoundingClientRect(), tr = tl.getBoundingClientRect(); hi.style.top = Math.max(8, tr.top - sr.top - hi.offsetHeight + 4) + 'px'; hi.style.opacity = 1; }); }
+window.addEventListener('resize', () => { fitSky(); if (S.screen === 'tonight' && S.hint) placeHint(); });
 function placeCoach() { const co = $('#coach'), tl = app.querySelector('.tile.guide'), sc = app.firstElementChild; if (!co || !tl || !sc) return;
   requestAnimationFrame(() => { const sr = sc.getBoundingClientRect(), tr = tl.getBoundingClientRect(), ch = co.offsetHeight, room = sr.bottom - tr.bottom;
     const above = tr.top - sr.top - ch - 24, top = above >= 120 ? above : tr.bottom - sr.top + 20; co.style.top = Math.max(16, top) + 'px'; co.style.opacity = 1; tl.scrollIntoView({block: 'nearest'}); }); }
@@ -875,7 +915,8 @@ app.addEventListener('click', e => { const sp = e.target.closest('#splash'); if 
   if (t.id === 'delbtn') return go('del');
   if (t.id === 'delyes') { HX.play('thud', {gesture: true}); const h = S.detailFor; removeHabit(h); save(); toast(`${h} deleted`); return go('tonight'); }
   if (t.dataset.resume) { delete S.paused[t.dataset.resume]; save(); toast(`${t.dataset.resume} resumed`); return render(); }
-  if (t.id === 'sharecard') return toast('Sharing opens from the installed app');
+  if (t.id === 'sharecard') return shareCard(false, ATL.view);
+  if (t.id === 'savecard') return shareCard(true, ATL.view);
   if (t.id === 'openrems') { remsOpen = true; return render(); }
   if (t.dataset.closerems) return animateOut(() => { remsOpen = false; render(); });
   if (t.id === 'setsoundrow') { if (e.target.closest('#setsound')) { S.sound = !S.sound; HX.play(S.sound ? 'on' : 'off', {gesture: true}); save(); render(); if (S.sound) chime(30); return; } if (!S.sound) return; const i = TONES.findIndex(x => x[0] === S.tone); S.tone = TONES[(i + 1) % TONES.length][0]; save(); render(); chime(30); return; }
@@ -890,7 +931,7 @@ app.addEventListener('click', e => { const sp = e.target.closest('#splash'); if 
   if (t.id === 'reset') { confirmReset = true; return render(); }
   if (t.dataset.cancelreset) return animateOut(() => { confirmReset = false; render(); });
   if (t.id === 'resetyes') { confirmReset = false; S = fresh(); D = null; save(); return go('welcome'); }
-  if (t.dataset.open) { ATL.sel = t.dataset.open; return render(); }
+  if (t.dataset.open) return openAtlas(t.dataset.open);
   if (t.dataset.sugg) { ADD.name = t.dataset.sugg; return render(); }
   if (t.dataset.icon) { ADD.icon = t.dataset.icon; return render(); }
   if (t.id === 'addsw') { ADD.on = !ADD.on; HX.play(ADD.on ? 'on' : 'off', {gesture: true}); return render(); }
@@ -918,9 +959,9 @@ app.addEventListener('pointerdown', e => { const sv = e.target.closest('#plan');
   e.preventDefault(); drag = {cx, cy, a0: Math.atan2(e.clientY - cy, e.clientX - cx), r0: ATL.rot, moved: false, g: e.target.closest('.pc')}; sv.setPointerCapture(e.pointerId); });
 app.addEventListener('pointermove', e => { if (!drag) return; const a = Math.atan2(e.clientY - drag.cy, e.clientX - drag.cx), d = (a - drag.a0) * 180 / Math.PI;
   if (Math.abs(d) > 2) drag.moved = true; ATL.rot = drag.r0 + d; const ro = $('#rotor'); ro && ro.setAttribute('transform', `rotate(${ATL.rot} 160 160)`); });
-app.addEventListener('pointerup', e => { if (!drag) return; const d = drag; drag = null; if (!d.moved && d.g) { ATL.sel = d.g.dataset.atlas; render(); } });
-app.addEventListener('click', e => { const sp = e.target.closest('#splash'); if (sp && !sp.classList.contains('skip') && !e.target.closest('button')) { sp.classList.add('skip'); S.splashSeen = true; save(); return; } const g = e.target.closest && e.target.closest('.starmap .pc'); if (g) { ATL.sel = g.dataset.atlas; render(); } });
-app.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.pc'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ATL.sel = g.dataset.atlas; render(); } });
+app.addEventListener('pointerup', e => { if (!drag) return; const d = drag; drag = null; if (!d.moved && d.g) openAtlas(d.g.dataset.atlas); });
+app.addEventListener('click', e => { const sp = e.target.closest('#splash'); if (sp && !sp.classList.contains('skip') && !e.target.closest('button')) { sp.classList.add('skip'); S.splashSeen = true; save(); return; } const g = e.target.closest && e.target.closest('.starmap .pc'); if (g) openAtlas(g.dataset.atlas); });
+app.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.pc'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openAtlas(g.dataset.atlas); (()=>{})(); } });
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window._bip = e; });
 
 /* card draw */
@@ -941,11 +982,11 @@ const need = () => 1; // one night per star
 /* hold to light */
 function bindHold() {
   app.querySelectorAll('.tile').forEach(tile => {
-    let timer = null, start = 0, held = false;
+    let timer = null, start = 0, held = false, tapOnly = false;
     const h = tile.dataset.tile;
-    const down = e => { if (!h || S.today[h] || (S.screen === 'first' && h !== S.chosen[0]) || S.screen === 'install' || S.screen === 'iosrem') return; e.preventDefault(); start = performance.now(); held = false; tile.classList.add('holding'); HX.holding = true; HX.play('swell');
+    const down = e => { if (!h || (S.today[h] && S.screen !== 'tonight') || (S.screen === 'first' && h !== S.chosen[0]) || S.screen === 'install' || S.screen === 'iosrem') return; e.preventDefault(); start = performance.now(); held = false; if (S.today[h]) { tapOnly = true; return; } tile.classList.add('holding'); HX.holding = true; HX.play('swell');
       timer = setTimeout(() => { held = true; HX.holding = false; tile.classList.remove('holding'); light(h); }, 450); };
-    const up = () => { if (!start) return; const dt = performance.now() - start; start = 0; clearTimeout(timer); tile.classList.remove('holding'); HX.holding = false;
+    const up = () => { if (!start) return; const dt = performance.now() - start; start = 0; if (tapOnly) { tapOnly = false; if (dt < 600) { S.detailFor = h; go('detail'); } return; } clearTimeout(timer); tile.classList.remove('holding'); HX.holding = false;
       if (held) return; HX.stop(); if (dt >= 200) HX.play('early', {gesture: true});
       if (dt < 200 && S.screen === 'tonight') { S.detailFor = h; return go('detail'); }
       if (S.screen === 'first') { $('#cb').textContent = 'Almost'; $('#cs').textContent = 'Hold until the ring fills.'; }
@@ -960,20 +1001,20 @@ function light(h) {
   const c = S.kept[h], k = C[c], idx = S.lit[h] || 0; if (idx >= k.pts.length) return;
   const nk = nightKey(), prev = S.lastLit[h]; S.streak[h] = prev && nightsBetween(prev, nk) === 1 ? (S.streak[h] || 0) + 1 : (prev === nk ? (S.streak[h] || 1) : 1); S.lastLit[h] = nk; delete S.fading[h]; (S.litNights[h] = S.litNights[h] || []); if (!S.litNights[h].includes(nk)) S.litNights[h] = S.litNights[h].concat(nk).slice(-14); if (S.night !== nk) S.night = nk; askPersistOnce();
   S.today[h] = true; S.charge[h] = (S.charge[h] || 0) + 1;
-  if (S.charge[h] < need(h, idx)) { save(); HX.play('gather', {gesture: true}); softTick(); app.innerHTML = R.tonight(); app.firstElementChild.style.animation = 'none'; bindHold();
+  if (S.charge[h] < need(h, idx)) { save(); HX.play('gather', {gesture: true}); softTick(); app.innerHTML = R.tonight(); app.firstElementChild.style.animation = 'none'; bindHold(); fitSky();
     const left = need(h, idx) - S.charge[h]; toast(`Your next star is gathering light. ${left} more night${left > 1 ? 's' : ''}.`);
     if (S.chosen.every(x => S.today[x] || (S.paused || {})[x])) setTimeout(() => { shoot(true); }, 900); return; }
   S.charge[h] = 0; const add = doubleTonight() && idx + 1 < k.pts.length ? 2 : 1; S.lit[h] = idx + add; if (add === 2) (S.dates[h] = S.dates[h] || [])[idx + 1] = new Date().toLocaleDateString('en-GB', {day:'2-digit', month:'short'}).toUpperCase(); (S.dates[h] = S.dates[h] || [])[idx] = new Date().toLocaleDateString('en-GB', {day:'2-digit', month:'short'}).toUpperCase(); save();
   HX.play(idx > 0 ? 'lightLine' : 'ignite', {gesture: true}); chime(k.pts[idx][1]);
-  if (S.screen === 'first') { S.screen = 'firstlit'; save(); app.innerHTML = R.firstlit(); return; }
-  app.innerHTML = R.tonight(h); bindHold(); const tl = app.querySelector(`.tile[data-tile="${CSS.escape(h)}"]`); if (tl && !REDUCED) { tl.classList.add('justlit'); }
-  if (S.lit[h] >= k.pts.length) { S.collected[c] = S.dates[h][S.lit[h] - 1] || S.dates[h][idx]; (S.collectedBy = S.collectedBy || {})[c] = h; S.nightsFor = S.nightsFor || {}; S.nightsFor[c] = (S.dates[h] || []).filter(Boolean).length; const nC = Object.keys(S.collected).length; if ([1, 5, 12, 88].includes(nC)) S.layerAt = nC, S.layerPending = true; S.completeFor = h; save(); setTimeout(() => { chime(50, true); go('complete'); HX.play('reveal'); }, REDUCED ? 300 : 1300); return; }
+  if (S.screen === 'first') { S.screen = 'firstlit'; save(); app.innerHTML = R.firstlit(); fitSky(); return; }
+  app.innerHTML = R.tonight(h); bindHold(); fitSky(); const tl = app.querySelector(`.tile[data-tile="${CSS.escape(h)}"]`); if (tl && !REDUCED) { tl.classList.add('justlit'); }
+  if (S.lit[h] >= k.pts.length) { S.collected[c] = S.dates[h][S.lit[h] - 1] || S.dates[h][idx]; (S.collectedBy = S.collectedBy || {})[c] = h; S.nightsFor = S.nightsFor || {}; S.nightsFor[c] = (S.dates[h] || []).filter(Boolean).length; (S.starDates = S.starDates || {})[c] = (S.dates[h] || []).slice(); S.startedOn = S.startedOn || {}; const nC = Object.keys(S.collected).length; if ([1, 5, 12, 88].includes(nC)) S.layerAt = nC, S.layerPending = true; S.completeFor = h; save(); setTimeout(() => { chime(50, true); go('complete'); HX.play('reveal'); }, REDUCED ? 300 : 1300); return; }
   if (S.chosen.every(x => S.today[x] || (S.paused || {})[x])) setTimeout(() => { shoot(true); HX.play('allLit'); toast('A shooting star. Everything lit tonight.'); }, 900);
 }
 
 /* dev panel */
 const dev = $('#dev'), devbtn = $('#devbtn');
-const SCREENS = [['welcome','Welcome'],['habits','Choose habits'],['draw','Card draw'],['reminders','Reminders'],['allow','Allow notifications (Android)'],['sound','Sound'],['first','First star, hold'],['firstlit','First star lit'],['install','Add to home screen'],['iosrem','iPhone: reminders on first open'],['tonight','Tonight'],['detail','Constellation detail'],['atlas','Sky Atlas'],['add','Add a habit'],['settings','Settings'],['layer','New sky layer'],['edit','Edit habit'],['del','Delete habit']];
+const SCREENS = [['welcome','Welcome'],['habits','Choose habits'],['draw','Card draw'],['reminders','Reminders'],['allow','Allow notifications (Android)'],['sound','Sound'],['first','First star, hold'],['firstlit','First star lit'],['install','Add to home screen'],['iosrem','iPhone: reminders on first open'],['tonight','Tonight'],['detail','Constellation detail'],['atlas','Sky Atlas'],['aview','Atlas constellation view'],['add','Add a habit'],['settings','Settings'],['layer','New sky layer'],['edit','Edit habit'],['del','Delete habit']];
 function devHTML() { return `<p>JUMP TO</p>${SCREENS.map(([s, l]) => `<button data-dev="${s}">${l}</button>`).join('')}
 <p>PLATFORM</p><button data-plat="android">Android ${S.platform === 'android' ? '✓' : ''}</button><button data-plat="ios">iPhone ${S.platform === 'ios' ? '✓' : ''}</button>
 <p>TONE</p>${TONES.map(([id, nm]) => `<button data-tonedev="${id}">${nm} ${S.tone === id ? '✓' : ''}</button>`).join('')}<p>ATLAS</p><button data-dev="collect">Demo: 3 collected</button><button data-dev="banner">Show backup banner</button><p>TONIGHT</p><button data-dev="newnight">Start a new night</button><button data-dev="miss2">Miss 2 nights (rest days)</button><button data-dev="miss5">Miss 5 nights (fading)</button><button data-dev="away">Away 10 nights</button><button data-dev="finish">Finish a constellation</button><button data-dev="shoot">Shooting star now</button><p>HAPTICS</p>${Object.keys(HX.P).filter(k => k !== 'line').map(k => `<button data-hx="${k}">${k}</button>`).join('')}<p>DATA</p><button data-dev="reset">Reset prototype</button>`; }
@@ -993,6 +1034,7 @@ dev.addEventListener('click', e => { const b = e.target.closest('button'); if (!
   if (s === 'banner') { S.backupAt = null; S.bannerSnooze = null; seed(); S.chosen.forEach(h => { if ((S.lit[h] || 0) < 2) S.lit[h] = 2; }); save(); return go('tonight'); }
   if (s === 'layer') { S.layerAt = 1; if (!Object.keys(S.collected).length) S.collected = {Triangulum:'12 NOV'}; }
   if ((s === 'edit' || s === 'del') && !S.detailFor) { seed(); S.detailFor = S.chosen[0]; }
+  if (s === 'aview' && !ATL.view) { seed(); ATL.view = S.kept[S.chosen[0]] || 'Lyra'; }
   if (s === 'collect') { S.collected = {Triangulum:'12 NOV', Delphinus:'20 NOV', 'Corona Borealis':'30 NOV'}; save(); return go('atlas'); }
   if (s === 'shoot') { shoot(true); return; }
   if (s === 'draw') { if (!S.chosen.length) S.chosen = ['Exercise', 'Reading']; S.draw = 0; S.kept = {}; S.reshuffles = {}; D = null; S.screen = ''; }

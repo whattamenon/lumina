@@ -2,6 +2,29 @@
 
 Each push gets an entry here: what changed, why, and what to test. Newest first.
 
+## v0.1.4 — 3 Dec 2026 · Tonight fits one screen, atlas detail page
+
+**Why:** feedback from testing on the phone.
+
+### Fixed
+- **Tonight needed scrolling with 3 habits** (the third tile hid under the tab bar).
+  - The layout now fits any phone height: the sky shrinks to the space that's left and the tiles stay full size.
+  - Tiles are a little tighter with 3 habits. The "x of 3 lit" count moved into the date line.
+  - The first-visit hint is placed just above the tiles.
+- **Tapping a habit that's already lit did nothing.** It now opens that habit's detail page.
+
+### Added
+- **Atlas constellation page:** a full screen in place of the small sheet. It has three states:
+  - **Collected:** the gold card, Complete panel (stars, nights, date), every star with the night it was lit, the fact, and Save image / Share card.
+  - **In progress:** the figure lit so far, a progress bar, stars / nights / to go, and when the next star is due.
+  - **Not started:** the outline and how it can turn up.
+- Star dates are kept when a constellation is finished, so the collected page can list them.
+
+### Test on your phone
+1. With 3 habits, Tonight shows everything without scrolling.
+2. Light a habit, then tap it: its detail page opens.
+3. Atlas → tap a collected, an in-progress and an untouched constellation.
+
 ## v0.1.3 — 3 Dec 2026 · Wordmark splash, white-star icon
 
 **Why:** the brand wordmark and the updated icon replace the stand-ins.
