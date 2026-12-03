@@ -2,6 +2,25 @@
 
 Each push gets an entry here: what changed, why, and what to test. Newest first.
 
+## v0.1.2 — 3 Dec 2026 · First-star fix, card feel
+
+**Why:** feedback from the first test on a phone.
+
+### Fixed
+- **“Hold to light your first star” looked stuck.** The habit tile was trapped under the dimmed overlay, and the instruction sat below the bottom of the screen on shorter phones.
+  - The first habit now sits above the dim with a soft pulsing glow, and the other habits fade back.
+  - The instruction is placed just above the tile on any screen size and says what to do: “Press and hold Exercise”.
+  - It repositions when the screen size changes.
+- **Blue flash when tapping a card** (and other buttons) on Android: the browser’s tap highlight is removed. Keyboard focus rings still show for keyboard users.
+
+### Changed
+- **Card switching** on Choose your sky is 15% slower (0.32 s → 0.37 s), so bringing a card to the centre feels less abrupt.
+- Offline cache bumped to `v0.1.2`.
+
+### Test on your phone
+1. Settings → Reset prototype, then go through first run: on the first-star screen the first habit should glow and the instruction should sit right above it.
+2. On Choose your sky, tap the side cards: no blue flash, and a slightly slower swap.
+
 ## v0.1.1 — 3 Dec 2026 · App icon
 
 **Why:** the real Lumina icon replaces the placeholder star.

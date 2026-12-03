@@ -1,6 +1,6 @@
 /* Lumina service worker: works offline, updates on the next open.
    Bump VERSION on every release so phones pick up the new build. */
-const VERSION = 'v0.1.1';
+const VERSION = 'v0.1.2';
 const SHELL = `lumina-shell-${VERSION}`, FONTS = 'lumina-fonts';
 const PRECACHE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-64.png'];
 

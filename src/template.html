@@ -69,7 +69,7 @@ h1.hero{font-size:44px;line-height:1.05}
 /* fan */
 .fan{position:absolute;left:50%;top:470px;width:180px;height:300px;margin-left:-90px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .fan.up{transform:translateY(-140px)}
-.card{position:absolute;inset:0;transform-origin:50% 760px;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .3s;perspective:900px;border:0;padding:0;background:none;cursor:pointer}
+.card{position:absolute;inset:0;transform-origin:50% 760px;transition:transform .37s cubic-bezier(.2,.8,.2,1),opacity .35s;perspective:900px;border:0;padding:0;background:none;cursor:pointer}
 .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
 .card.flip .inner{transform:rotateY(180deg)}.card.flipping .inner{animation:flip .55s var(--eio) both}
 @keyframes flip{0%{transform:rotateY(0)}50%{transform:rotateY(90deg) scale(1.08)}100%{transform:rotateY(180deg)}}
@@ -259,6 +259,15 @@ button.srow2{width:100%;border:0;background:none;color:inherit;text-align:left;c
 .ibtn{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:var(--text);font:500 12px var(--sans);cursor:pointer;padding:0}
 .ibtn span{width:52px;height:52px;border-radius:26px;background:var(--surf);box-shadow:0 0 0 1px var(--edge);display:grid;place-items:center;transition:transform .15s var(--eo)}.ibtn:active span{transform:scale(.97)}
 @media (prefers-reduced-motion: reduce){.screen.enter .keep,.screen.enter .keep .art line{animation:none;stroke-dashoffset:0}}
+
+*{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+.screen.first .tiles{position:relative;z-index:3}
+.screen.first .tile:not(.guide){opacity:.28;pointer-events:none}
+.tile.guide{border-color:transparent;box-shadow:0 0 0 1px #a9c4ff99,0 0 28px #a9c4ff2e;animation:gpulse 2.6s ease-in-out infinite}
+@keyframes gpulse{50%{box-shadow:0 0 0 1px #a9c4ffcc,0 0 40px #a9c4ff55}}
+.coach{transition:opacity .3s var(--eo)}.coach.below{opacity:1}
+@media (prefers-reduced-motion: reduce){.tile.guide{animation:none}}
 </style>
 </head>
 <body>
@@ -588,15 +597,15 @@ function tonightHTML(mode, newFor) {
 <span class="skyl"><span class="cname">${c.replace('Corona Borealis','Corona B.')}</span><span class="ccount">${esc(h).toUpperCase()} · ${lit}/${C[c].pts.length}</span></span></button>`; }).join('');
   const tiles = S.chosen.map((h, i) => { const c = S.kept[h], lit = S.lit[h] || 0, done = !!S.today[h], guided = mode === 'first' && i === 0, paused = (S.paused || {})[h], fad = !done && S.fading[h], dbl = !done && mode === 'tonight' && doubleTonight();
     if (paused) return `<button class="tile paused" data-resume="${esc(h)}" aria-label="${esc(h)} is paused. Tap to resume"><span class="t1">${ico(hIcon(h))}<span class="nm">${esc(h)}<span class="meta">${c} · ${lit} of ${C[c].pts.length} · paused</span></span><span class="meta" style="color:var(--line)">Resume</span></span></button>`;
-    return `<button class="tile ${done ? 'done' : ''} ${fad ? 'fading' : ''} ${dbl ? 'x2t' : ''}" data-tile="${esc(h)}" aria-label="${esc(h)}: ${done ? 'lit tonight' : 'hold to light tonight’s star, tap for details'}" style="${mode === 'first' && i === 0 ? 'z-index:3' : ''}">
+    return `<button class="tile ${guided ? 'guide' : ''} ${done ? 'done' : ''} ${fad ? 'fading' : ''} ${dbl ? 'x2t' : ''}" data-tile="${esc(h)}" aria-label="${esc(h)}: ${done ? 'lit tonight' : 'hold to light tonight’s star, tap for details'}" style="${mode === 'first' && i === 0 ? 'z-index:3' : ''}">
 <span class="fill"></span><span class="t1">${ico(hIcon(h))}<span class="nm">${esc(h)}<span class="meta ${fad ? 'fd' : ''}">${fad ? 'Fading · light tonight' : `${c} · ${lit} of ${C[c].pts.length}`}${lit && lit < C[c].pts.length && need(h, lit) > 1 ? ` · next star ${S.charge[h] || 0}/${need(h, lit)} nights` : ''}</span></span>
 ${done ? svgI('<path d="M5 12.5l4.5 4.5L19 7.5"/>', '#f8f7ff', 18).replace('<svg ', '<svg class="chk" ') : (guided ? `<svg class="ring" aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="#3a4766" stroke-width="2"/><circle class="p" cx="13" cy="13" r="10" fill="none" stroke="#a9c4ff" stroke-width="2" stroke-linecap="round" stroke-dasharray="62.8" stroke-dashoffset="62.8" transform="rotate(-90 13 13)"/></svg>` : (dbl ? `<span class="x2">${STARI.replace('currentColor', '#e2d2a2')}×2</span>` : '<span class="meta">Hold</span>'))}</span>
 <span class="week">${'<i></i>'.repeat(6)}<i class="${done ? 'l' : 't'}"></i></span></button>`; }).join('');
   return `<div class="thead"><span class="date">${nd.txt}${nd.late ? '<span class="chip">OPEN UNTIL 04:00</span>' : ''}</span><h1 style="font-size:40px;line-height:1">Tonight</h1></div>
 <section class="sky2" aria-label="Your sky" style="${mode === 'tonight' && (showBanner() || S.restNote) ? 'height:200px' : ''}"><svg aria-hidden="true" width="342" height="250" style="position:absolute;inset:0;overflow:visible">${grid}</svg>${consts}</section>${mode === 'tonight' && showBanner() && !S.restNote ? bannerHTML() : ''}<div class="tiles" id="tiles">${tiles}</div>`;
 }
-R.first = () => `<div class="screen" style="padding-top:max(58px,env(safe-area-inset-top))">${tonightHTML('first')}<div class="dim"></div>
-<div class="coach" id="coach" style="top:${430 + S.chosen.length * 107}px"><b id="cb">Hold to light your first star</b><span class="small" id="cs" style="color:var(--soft)">Keep holding until the ring fills.</span></div></div>`;
+R.first = () => `<div class="screen first" style="padding-top:max(58px,env(safe-area-inset-top))">${tonightHTML('first')}<div class="dim"></div>
+<div class="coach" id="coach" style="top:0;opacity:0"><b id="cb">Press and hold ${esc(S.chosen[0] || "your habit")}</b><span class="small" id="cs" style="color:var(--soft)">Keep holding until the ring fills.</span></div></div>`;
 R.firstlit = () => { const h = S.chosen[0], c = S.kept[h];
   return `<div class="screen" style="padding-top:max(58px,env(safe-area-inset-top))">${tonightHTML('lit', h).split('<div class="tiles"')[0]}
 <div class="center" style="top:440px;gap:8px"><span class="kick">${c} · 1 of ${C[c].pts.length}</span><h1 class="hero">Your first star</h1><p class="body">Come back tomorrow to draw the next line.</p></div>
@@ -832,7 +841,11 @@ function go(s) {
 }
 let lastScreen = '';
 function render() { const fid = document.activeElement && document.activeElement.id; app.innerHTML = (R[S.screen] || R.welcome)(); if (fid === 'editname') { const i = $('#editname'); i && (i.focus(), i.setSelectionRange(i.value.length, i.value.length)); }
-  if (fid === 'addname') { const i = $('#addname'); i && (i.focus(), i.setSelectionRange(i.value.length, i.value.length)); } if (S.screen !== lastScreen && !REDUCED) { app.firstElementChild.classList.add('enter'); countUp(); } lastScreen = S.screen; bindHold(); if (S.screen === 'welcome' && !S.splashSeen) setTimeout(() => { S.splashSeen = true; save(); }, 3200); if (S.screen === 'draw' && D && !D.flipped && !D.dealt) { D.dealt = true; dealIn(); } }
+  if (fid === 'addname') { const i = $('#addname'); i && (i.focus(), i.setSelectionRange(i.value.length, i.value.length)); } if (S.screen !== lastScreen && !REDUCED) { app.firstElementChild.classList.add('enter'); countUp(); } lastScreen = S.screen; bindHold(); if (S.screen === 'first') placeCoach(); if (S.screen === 'welcome' && !S.splashSeen) setTimeout(() => { S.splashSeen = true; save(); }, 3200); if (S.screen === 'draw' && D && !D.flipped && !D.dealt) { D.dealt = true; dealIn(); } }
+function placeCoach() { const co = $('#coach'), tl = app.querySelector('.tile.guide'), sc = app.firstElementChild; if (!co || !tl || !sc) return;
+  requestAnimationFrame(() => { const sr = sc.getBoundingClientRect(), tr = tl.getBoundingClientRect(), ch = co.offsetHeight, room = sr.bottom - tr.bottom;
+    const above = tr.top - sr.top - ch - 24, top = above >= 120 ? above : tr.bottom - sr.top + 20; co.style.top = Math.max(16, top) + 'px'; co.style.opacity = 1; tl.scrollIntoView({block: 'nearest'}); }); }
+window.addEventListener('resize', () => { if (S.screen === 'first') placeCoach(); });
 function countUp() { app.querySelectorAll('.sv').forEach(el => { const to = +el.textContent || 0; if (!to) return; const t0 = performance.now(); const step = now => { const k = Math.min(1, (now - t0) / 700), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(step); }; el.textContent = 0; requestAnimationFrame(step); }); }
 function animateOut(cb) { const sh = app.querySelector('.sheet'); if (!sh || REDUCED) return cb(); sh.classList.add('out'); const sc = app.querySelector('.scrim'); sc && sc.classList.add('out'); setTimeout(cb, 200); }
 function dealIn() { const f = $('#fan'); if (!f) return; [0, 1, 2].forEach(o => setTimeout(() => HX.play('deal'), 120 + o * 90 + 360)); if (REDUCED) return; const kids = [...f.children]; kids.forEach(el => { el.style.transition = 'none'; el.style.transform = 'translateY(420px) rotate(0deg)'; el.style.opacity = 0; }); requestAnimationFrame(() => requestAnimationFrame(() => kids.forEach((el, i) => setTimeout(() => { el.style.transition = 'transform .62s var(--eo), opacity .3s ease'; el.style.opacity = 1; const sl = D.slots[i]; el.style.transform = sl === 0 ? 'rotate(0deg)' : `rotate(${sl*12}deg)`; setTimeout(() => el.style.transition = '', 650); }, 120 + [1, 2, 0][[-1, 1, 0].indexOf(D.slots[i])] * 90)))); }
