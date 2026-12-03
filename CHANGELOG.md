@@ -2,6 +2,44 @@
 
 Each push gets an entry here: what changed, why, and what to test. Newest first.
 
+## v0.1.5 — 3 Dec 2026 · Splash, Learn more, reveal, reminders, Celestial tone
+
+**Why:** feedback from testing on the phone, plus fixes from a walkthrough of every flow as a new user.
+
+### Changed
+- **Splash, redesigned:** a small wordmark sits at the top, and in the centre Lyra draws itself one star at a time (each star ignites with a soft bloom, lines trace between them, the name fades in). Calmer and about 3 s; tap to skip.
+- **Constellation complete:** finishing now goes through a night-sky reveal first. The app dims, the constellation redraws itself star by star with chimes, turns gold, and then the keepsake card appears.
+
+### Added
+- **Learn more** on every constellation page in the Atlas:
+  - The screen falls to night and the stars light and connect one by one, with star names and a soft soundscape (a slow drone, a breath of wind, a chime per star).
+  - Then a short story page: twelve new stories, one per constellation, each fact-checked (the first photograph of Vega, Tycho’s new star, the hidden name in Delphinus, Hawking’s black-hole bet, the 1833 Leonid storm, the Blaze Star in Corona Borealis…).
+  - The story page offers Watch again and Done.
+- **Celestial tone:** a distant FM bell with a fifth that blooms in and a sparkle drifting left to right. The tone picker is now a 2×2 grid so all four fit.
+- **Reminders that actually fire (within web limits):**
+  - A notification arrives at the set time while Lumina is open or still alive in the background, and as soon as it's opened if the time has passed (within 3 hours, once per night, never for a habit already lit).
+  - Tapping a notification opens Lumina.
+  - Settings → Reminders shows whether notifications are on and has *Send a test*.
+
+### Fixed (from the walkthrough)
+- Choose your sky shifted sideways after tapping a side card (the page scrolled to the focused card).
+- Card fan sat too low on shorter phones.
+- Reminders and Sound lists hid their last items behind the Continue button: they now scroll, with a fade behind the button.
+- “Allow notifications?” repeated duplicate times (“07:00, 21:30 and 07:00”).
+- The “Tap a habit” hint floated over the Add to home screen sheet.
+- Delete sheet said “0 stars go dark · 0 nights”; now says “No stars lit yet”.
+- “Sound on · Best on iPhone” copy.
+
+### Known gaps
+- Notifications while Lumina is fully closed still need Web Push.
+
+### Test on your phone
+1. Settings → Reset prototype: watch the new splash.
+2. Atlas → any constellation → Learn more (sound on).
+3. Dev panel → Finish a constellation: reveal, then keepsake.
+4. Settings → Reminders → Send a test. Then set a reminder 2 minutes ahead and leave Lumina open.
+5. Settings → Sound: try Celestial.
+
 ## v0.1.4 — 3 Dec 2026 · Tonight fits one screen, atlas detail page
 
 **Why:** feedback from testing on the phone.

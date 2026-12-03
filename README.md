@@ -36,5 +36,5 @@ Before each release, bump `VERSION` in `sw.js` so installed phones pick up the n
 
 ## Platform notes
 - **Haptics:** Android Chrome. iPhone Safari gives only single ticks on taps. Vibration is blocked inside embedded previews, so test on the live site.
-- **Reminders:** the screens are designed, but notifications don’t fire yet (this needs Web Push).
+- **Reminders:** fire on time while Lumina is open or still running in the background, and catch up as soon as it’s opened. Delivery while the app is fully closed needs Web Push (not built yet). Settings → Reminders has *Send a test*.
 - **Data:** stored in this browser’s local storage. Use *Settings → Back up your sky* to save a file; *Restore from backup* brings it back.

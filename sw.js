@@ -1,6 +1,6 @@
 /* Lumina service worker: works offline, updates on the next open.
    Bump VERSION on every release so phones pick up the new build. */
-const VERSION = 'v0.1.4';
+const VERSION = 'v0.1.5';
 const SHELL = `lumina-shell-${VERSION}`, FONTS = 'lumina-fonts';
 const PRECACHE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-64.png'];
 
@@ -22,4 +22,10 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
+});
+
+// tapping a reminder opens (or focuses) Lumina
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(cs => { const c = cs.find(x => 'focus' in x); return c ? c.focus() : self.clients.openWindow('./'); }));
 });
