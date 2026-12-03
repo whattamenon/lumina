@@ -312,6 +312,31 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 .list~.foot::before{content:'';position:absolute;left:calc(-1 * var(--p));right:calc(-1 * var(--p));top:-48px;bottom:calc(-1 * max(32px,env(safe-area-inset-bottom)));background:linear-gradient(#070b1400,#070b14 40%);z-index:-1;pointer-events:none}
 
 .tonegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opt.tone{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;min-height:96px}.opt.tone .tr{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:4px}
+
+.credit{display:block;text-align:center;font:500 11px var(--mono);letter-spacing:.12em;color:var(--muted);text-decoration:none;padding:6px 0 0;min-height:24px}
+.ifig{display:block;width:calc(100% - 2 * var(--p));margin:20px auto 0;height:auto;overflow:visible}
+.ifig .il{stroke:#e2d2a2;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;animation:sdraw 1.2s var(--eio) 1.9s forwards}
+.ifig .is{opacity:0;transform-box:fill-box;transform-origin:center;animation:sign .7s var(--spring) 1.75s forwards}.ifig .is.first{animation-delay:1.15s}
+.beats{list-style:none;margin:20px 0 0;padding:0 var(--p);display:flex;flex-direction:column;gap:16px}
+.beat,.restcard{display:flex;gap:14px;align-items:flex-start;font:400 16px/1.45 var(--sans);color:var(--text);opacity:0;animation:rise .7s var(--eo) forwards}
+.bic{width:36px;height:36px;border-radius:18px;flex:none;display:grid;place-items:center;background:#c9b37e12;box-shadow:inset 0 0 0 1px #c9b37e44}
+.restcard{margin:20px var(--p) 0;padding:14px 16px;border-radius:16px;background:var(--surf);box-shadow:0 0 0 1px var(--edge);font-size:14px;color:var(--soft)}.restcard .bic{background:#a9c4ff12;box-shadow:inset 0 0 0 1px #a9c4ff44}.restcard b{color:var(--text);font-weight:500}
+.screen.intro>.beats,.screen.intro>.ifig{animation:none}.screen.intro>.restcard{animation:rise .7s var(--eo) 2.4s forwards}
+@media (prefers-reduced-motion: reduce){.beat,.restcard,.ifig .is,.ifig .il{animation:none;opacity:1;stroke-dashoffset:0}}
+@media (max-height:780px){.screen.intro .ifig{margin-top:8px;max-height:84px}.screen.intro h1{font-size:30px !important}}@media (max-height:700px){.screen.intro .ifig{margin-top:8px;max-height:80px}.beats{gap:10px;margin-top:12px}.beat{font-size:15px}.restcard{margin-top:12px}}
+
+.screen.intro{overflow-y:auto}.screen.intro .foot{position:relative;left:auto;right:auto;bottom:auto;margin:auto var(--p) 0;padding:20px 0 max(28px,env(safe-area-inset-bottom))}
+
+.startoast{display:flex;align-items:center;gap:12px;text-align:left;border-color:#c9b37e66 !important;background:#11182a !important}.startoast b{font-weight:500}.startoast .sti{width:32px;height:32px;border-radius:16px;display:grid;place-items:center;background:#c9b37e1a;flex:none}
+.tile.undoing{transform:scale(.97)}.tile.undoing .fill{height:100%;background:linear-gradient(0deg,#f0a39d22,#f0a39d08);border-top-color:#f0a39d55;transition:none;animation:drain .8s linear forwards}@keyframes drain{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0)}}
+.trow{display:flex;align-items:center;justify-content:space-between}.addh{width:44px;height:44px;border-radius:22px;border:0;background:var(--surf);box-shadow:0 0 0 1px var(--edge);display:grid;place-items:center;cursor:pointer;transition:transform .15s var(--eo)}.addh:active{transform:scale(.97)}
+.tsec{padding:24px var(--p) 0;display:flex;flex-direction:column;gap:8px}.tsh{display:flex;justify-content:space-between;align-items:baseline}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:10px 0;justify-items:center;padding:12px 4px;border-radius:16px;background:var(--surf);box-shadow:0 0 0 1px var(--edge)}.heat i{width:14px;height:14px;border-radius:7px}.heat i.today{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line)}
+.legend{display:flex;gap:16px;font:400 11px var(--mono);color:var(--muted);letter-spacing:.06em}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}.legend .lg-l{background:#f8f7ff}.legend .lg-r{background:#a9c4ff44;box-shadow:inset 0 0 0 1px #a9c4ff}
+.tcard{padding:16px;border-radius:16px;background:var(--surf);box-shadow:0 0 0 1px var(--edge);display:flex;flex-direction:column;gap:14px}
+.tpct{font:500 30px/1 var(--disp);font-variant-numeric:tabular-nums}.tpct small{font-size:16px;color:var(--soft);margin-left:1px}
+.strip{display:grid;grid-template-columns:repeat(30,1fr);gap:3px}.strip i{height:18px;border-radius:3px;background:var(--edge)}.strip i.l{background:#f8f7ff;box-shadow:0 0 6px #f8f7ff44}.strip i.r{background:#a9c4ff44;box-shadow:inset 0 0 0 1px #a9c4ff}.strip i.t{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.tmeta{display:flex;justify-content:space-between;font:400 13px var(--sans);color:var(--soft)}.tmeta b{font:500 15px var(--sans);color:var(--text);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -335,21 +360,21 @@ const C = {
  Triangulum:{m:'The Triangle',pts:[[18,72],[84,58],[56,18]],e:[[0,1],[1,2],[2,0]],t:[2,1,3],s:[5,6,4]},
  Delphinus:{m:'The Dolphin',pts:[[30,30],[52,18],[68,34],[46,48],[28,88]],e:[[0,1],[1,2],[2,3],[3,0],[3,4]],t:[1,2,3,4,2],s:[5,5,4,4,3]},
  'Ursa Minor':{m:'The Little Bear',pts:[[8,8],[22,20],[34,32],[46,48],[62,62],[84,52],[70,38]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]],t:[3,1,2,2,1,4,4],s:[7,4,3,3,3,5,6]},
- 'Big Dipper':{m:'Chapter of Ursa Major',pts:[[4,30],[20,22],[34,26],[48,32],[52,52],[80,56],[78,30]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]],t:[0,1,1,2,1,2,4],s:[5,5,6,4,5,5,6]},
+ Scorpius:{m:'The Scorpion',pts:[[76,4],[70,15],[68,29],[54,31],[42,52],[36,80],[58,92],[67,84]],e:[[0,1],[1,2],[1,3],[3,4],[4,5],[5,6],[6,7]],t:[0,0,1,5,3,1,0,0],s:[5,6,5,8,5,5,4,6]},
  Aries:{m:'The Ram',pts:[[14,70],[30,58],[66,40],[90,30]],e:[[0,1],[1,2],[2,3]],t:[1,1,4,2],s:[3,4,6,3]},
  Cygnus:{m:'The Swan',pts:[[50,4],[50,38],[50,66],[50,96],[26,42],[8,58],[74,30],[90,18]],e:[[0,1],[1,2],[2,3],[1,4],[4,5],[1,6],[6,7]],t:[1,3,4,4,4,2,1,2],s:[7,5,3,5,4,3,4,3]},
  Leo:{m:'The Lion',pts:[[68,72],[64,54],[70,38],[78,26],[90,24],[92,36],[30,40],[32,62],[6,56]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[2,6],[6,8],[8,7],[7,0]],t:[0,1,4,2,4,3,1,1,1],s:[7,4,6,4,3,4,5,4,6]},
- Orion:{m:'The Hunter',pts:[[52,12],[34,26],[66,30],[58,52],[51,54],[44,56],[38,84],[70,82],[50,64],[50,72],[28,16],[22,8],[30,2],[82,18],[86,26],[88,34],[87,42],[84,50]],e:[[0,1],[0,2],[1,5],[2,3],[3,4],[4,5],[5,6],[3,7],[4,8],[8,9],[1,10],[10,11],[11,12],[2,15],[13,14],[14,15],[15,16],[16,17]],t:[3,5,0,0,0,0,0,0,1,1,2,3,4,2,2,2,2,2],s:[5,7,6,5,5,5,5,7,3,3,3,3,3,3,3,3,3,3]},
+ Orion:{m:'The Hunter',pts:[[50,6],[30,22],[68,26],[42,52],[50,50],[58,48],[36,88],[72,84]],e:[[0,1],[0,2],[1,3],[2,5],[3,4],[4,5],[3,6],[5,7]],t:[1,5,0,0,0,0,1,0],s:[4,8,6,5,5,5,5,8]},
  'Corona Borealis':{m:'The Northern Crown',pts:[[8,38],[20,62],[38,76],[56,78],[72,70],[86,52],[94,30]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]],t:[2,1,1,2,4,1,3],s:[4,4,6,4,4,4,4]},
 };
 const NAMES = {Cassiopeia:['Caph','Schedar','γ Cas','Ruchbah','Segin'], Lyra:['Vega','ε Lyrae','ζ Lyrae','δ Lyrae','Sheliak','Sulafat'], Crux:['Gacrux','Acrux','Mimosa','Imai','Ginan'],
- Triangulum:['β Tri','γ Tri','Mothallah'], 'Ursa Minor':['Polaris','Yildun','ε UMi','ζ UMi','η UMi','Pherkad','Kochab'], 'Big Dipper':['Alkaid','Mizar','Alioth','Megrez','Phecda','Merak','Dubhe'], Aries:['Mesarthim','Sheratan','Hamal','Bharani'],
+ Triangulum:['β Tri','γ Tri','Mothallah'], 'Ursa Minor':['Polaris','Yildun','ε UMi','ζ UMi','η UMi','Pherkad','Kochab'], Scorpius:['Acrab','Dschubba','Fang','Antares','Larawag','Sargas','Lesath','Shaula'], Orion:['Meissa','Betelgeuse','Bellatrix','Alnitak','Alnilam','Mintaka','Saiph','Rigel'], Aries:['Mesarthim','Sheratan','Hamal','Bharani'],
  Cygnus:['Deneb','Sadr','η Cyg','Albireo','Aljanah','ζ Cyg','Fawaris','ι Cyg'], Leo:['Regulus','η Leo','Algieba','Adhafera','Rasalas','ε Leo','Zosma','Chertan','Denebola'], Delphinus:['Sualocin','γ Del','δ Del','Rotanev','Aldulfin'], 'Corona Borealis':['θ CrB','Nusakan','Alphecca','γ CrB','δ CrB','ε CrB','ι CrB']};
 const FACT = {Cassiopeia:'In 1572 Tycho Brahe watched a new star blaze up here. It was a supernova, and it proved the heavens could change.',
  Lyra:'Vega was Earth’s pole star around 12,000 BCE and will be again in about 12,000 years.',
  Crux:'The smallest of all 88 constellations. Its long bar points toward the south celestial pole.',
  'Ursa Minor':'Polaris sits less than a degree from the north celestial pole, so it barely moves all night.',
- 'Big Dipper':'Follow Merak through Dubhe and keep going: the line points straight to Polaris.',
+ Scorpius:'Antares means “rival of Mars”: its red glow is so like the planet that the two are often confused when they pass close.',
  Aries:'Over 2,000 years ago the Sun crossed the celestial equator here each March. Earth’s slow wobble has since moved that point into Pisces.',
  Cygnus:'Albireo, the swan’s beak, splits into a gold star and a blue star in a small telescope.',
  Leo:'Regulus spins so fast it bulges at its equator, turning once in about 16 hours.',
@@ -382,10 +407,10 @@ const STORY = {
  'At the tip of the Little Bear’s tail sits Polaris. While the whole sky wheels around it through the night, Polaris barely moves.',
  'Greek writers tell of Thales, who urged sailors to steer by the Little Bear as Phoenician sailors did, because it turned in a tighter circle around the pole than the Great Bear.',
  'But even this steady star is only borrowing the job. Earth wobbles like a slowing top, and the pole drifts. Polaris will come closest around the year 2100, then slowly hand its role to others, as Vega once handed it on.']],
-'Big Dipper': ['Seven stars, many names', [
- 'These seven stars are not a constellation on their own, but part of the Great Bear. Yet almost every culture has named them.',
- 'In India they are the Saptarishi, the seven sages. Look closely at the bend of the handle: beside Mizar sits a faint companion, Alcor. Seeing both was long said to be a test of good eyesight.',
- 'In America, people escaping slavery were said to follow the Drinking Gourd north. And the two stars at the end of the bowl still point straight to Polaris, as they have for every traveller who looked up.']],
+'Scorpius': ['The scorpion that chases the hunter', [
+ 'In the old Greek story, a scorpion was sent to stop the boastful hunter Orion. The gods set them on opposite sides of the sky, so they never share it. As Scorpius climbs in the east, Orion sinks in the west.',
+ 'Its heart is Antares, a red supergiant hundreds of times wider than our Sun. The name means rival of Mars, because the two glow the same deep red.',
+ 'Across the Pacific, the same curve of stars is the great fishhook of Māui. In Hawaiian stories, he cast it into the sea and pulled up islands.']],
 'Aries': ['The ram that once marked the new year', [
  'Aries is the ram whose golden fleece sent Jason and the Argonauts across the sea.',
  'Over two thousand years ago, the Sun stood in Aries on the first day of spring. So astronomers made that spot the starting line of the whole sky, the First Point of Aries, where every star map still begins.',
@@ -621,10 +646,25 @@ R.welcome = () => { const k = C.Lyra, X = x => (24 + x * 2).toFixed(1), Y = y =>
 <div class="spl-sky"><svg class="spl-fig" viewBox="0 0 240 250" aria-hidden="true"><defs>${grads}</defs>${arcs}${lines}${stars}</svg>
 <span class="spl-cap">LYRA · THE LYRE</span></div>
 <div class="spl-copy"><p class="body late" style="font:500 26px/1.2 var(--disp);color:var(--text);margin:0;animation-delay:2.75s">Keep a habit. Light a star.</p></div>
-<div class="foot late" style="animation-delay:3.05s"><button class="btn" data-go="habits">Begin</button><span class="small" style="text-align:center">No account. It all stays on your phone.</span></div></div>`; };
+<div class="foot late" style="animation-delay:3.05s"><button class="btn" data-go="intro">Begin</button><span class="small" style="text-align:center">No account. It all stays on your phone.</span><a class="credit" href="https://github.com/whattamenon" target="_blank" rel="noopener">Built by @whattamenon</a></div></div>`; };
+R.intro = () => { const k = C.Cassiopeia, X = x => (20 + x * 2.6).toFixed(1), Y = y => (8 + y * 1.1).toFixed(1);
+  const lines = k.e.map(([a, b]) => `<line class="il" x1="${X(k.pts[a][0])}" y1="${Y(k.pts[a][1])}" x2="${X(k.pts[b][0])}" y2="${Y(k.pts[b][1])}" pathLength="1"/>`).join('');
+  const ghost = k.e.map(([a, b]) => `<line x1="${X(k.pts[a][0])}" y1="${Y(k.pts[a][1])}" x2="${X(k.pts[b][0])}" y2="${Y(k.pts[b][1])}" stroke="#3a4766" stroke-width=".8" stroke-dasharray="2 4"/>`).join('');
+  const stars = k.pts.map(([x, y], i) => `<circle class="is ${i === 0 ? 'first' : ''}" cx="${X(x)}" cy="${Y(y)}" r="${(2 + k.s[i] * .35).toFixed(1)}" fill="${STARS[k.t[i]]}"/><circle cx="${X(x)}" cy="${Y(y)}" r="${(2 + k.s[i] * .35).toFixed(1)}" fill="none" stroke="#3a4766" stroke-width=".8"/>`).join('');
+  const beat = (ic, t, d) => `<li class="beat" style="animation-delay:${d}s"><span class="bic">${ic}</span><span>${t}</span></li>`;
+  const I1 = svgI('<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 8l1 2.4 2.5.3-1.9 1.7.5 2.5L12 13.7 9.9 14.9l.5-2.5-1.9-1.7 2.5-.3z"/>', '#e2d2a2', 20),
+        I2 = STARI.replace('currentColor', '#e2d2a2').replace('width="16" height="16"', 'width="20" height="20"'),
+        I3 = svgI('<path d="M4 18l5-9 5 5 6-10"/><circle cx="4" cy="18" r="1.4"/><circle cx="9" cy="9" r="1.4"/><circle cx="14" cy="14" r="1.4"/><circle cx="20" cy="4" r="1.4"/>', '#e2d2a2', 20),
+        I4 = svgI('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', '#a9c4ff', 20);
+  return `<div class="screen intro"><div class="top"><button class="iconbtn" data-go="welcome" aria-label="Back">${BACKI}</button></div>
+<div class="head" style="padding-top:4px"><span class="kick">How Lumina works</span><h1 style="font-size:34px;line-height:1.1">Your habits, written in the stars</h1></div>
+<svg class="ifig" viewBox="0 0 300 100" aria-hidden="true">${ghost}${lines}${stars}</svg>
+<ol class="beats">${beat(I1, 'Choose a habit. The stars deal you a real constellation.', .5)}${beat(I2, 'Each night you keep it, hold to light one of its stars.', 1.1)}${beat(I3, 'Light them all and it’s yours: its card, its story, its place in your sky.', 1.7)}</ol>
+<div class="restcard" style="animation-delay:2.4s"><span class="bic">${I4}</span><span><b>Life happens.</b> Each habit gets two rest days a month. Miss a night and one is used for you, quietly. Your stars never go out.</span></div>
+<div class="foot late" style="animation-delay:2.8s"><button class="btn" data-go="habits">Choose my habits</button></div></div>`; };
 R.habits = () => {
   const all = [...SUGG, ...S.habits.filter(h => !SUGG.includes(h))], n = S.chosen.length, full = n >= 3;
-  return `<div class="screen">${steps(1, 'welcome')}
+  return `<div class="screen">${steps(1, 'intro')}
 <div class="head"><h1>What will you keep?</h1><p class="body">Choose up to three.</p></div>
 <div class="list" style="padding-bottom:120px">${all.map(h => { const on = S.chosen.includes(h), dis = full && !on, own = !SUGG.includes(h);
   return `<button class="row" data-habit="${esc(h)}" aria-pressed="${on}" ${window._pop === h && on ? 'data-p="1"' : ''} ${dis ? 'aria-disabled="true"' : ''}>${ico(own ? 'star' : h)}<span class="nm">${esc(h)}${own ? '<span class="tag">YOUR OWN</span>' : ''}</span>${radio(on)}</button>`; }).join('')}
@@ -634,10 +674,16 @@ R.habits = () => {
 <button class="btn" data-go="draw" ${n ? '' : 'aria-disabled="true"'}>${n ? `Continue · ${n} of 3` : 'Choose at least one'}</button></div></div>`;
 };
 
-function newDraw() {
-  const used = Object.values(S.kept), pool = Object.keys(C).filter(c => !used.includes(c) && !S.collected[c] && C[c].pts.length <= 8);
-  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  D = {opts: pool.slice(0, 3), slots: [-1, 1, 0], flipped: false, chosen: null, stars: false, busy: false};
+const rand = n => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch(e) { return Math.floor(Math.random() * n); } };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function newDraw() {   // fresh trio every time: never a kept or collected one, avoid the last trio, a short one first
+  const used = Object.values(S.kept), first = !Object.keys(S.collected).length;
+  let pool = Object.keys(C).filter(c => !used.includes(c) && !S.collected[c] && (!first || C[c].pts.length <= 8));
+  if (pool.length < 3) pool = Object.keys(C).filter(c => !used.includes(c) && !S.collected[c]);
+  const recent = S.lastTrio || [], fresh = pool.filter(c => !recent.includes(c));
+  const opts = shuffle(fresh.length >= 3 ? fresh : pool).slice(0, 3);
+  S.lastTrio = opts; save();
+  D = {opts, slots: [-1, 1, 0], flipped: false, chosen: null, stars: false, busy: false};
 }
 R.draw = () => {
   const h = S.chosen[S.draw]; if (!D) newDraw();
@@ -679,7 +725,7 @@ ${S.sound ? `<p class="meta" style="margin:16px 0 0">Tone</p><div role="radiogro
 
 const TONES = [['glass','Glass','Clear and bright, a soft ring'],['bowl','Bowl','Low and warm, slowly blooms'],['air','Air','A quiet breath with a sparkle'],['celestial','Celestial','A distant bell with a shimmer of stars']];
 /* Tonight */
-const nightKey = (t = Date.now()) => { const d = new Date(t); if (d.getHours() < 4) d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const nightKey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const keyDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d, 12); };
 const addNight = (k, n) => { const d = keyDate(k); d.setDate(d.getDate() + n); return nightKey(d.getTime()); };
 const nightsBetween = (a, b) => Math.round((keyDate(b) - keyDate(a)) / 864e5);
@@ -690,7 +736,7 @@ function rollover(now = Date.now()) {
   const notes = [];
   if (gap < 7) S.chosen.forEach(h => { if ((S.paused || {})[h]) return; const last = S.lastLit[h] || S.night;
     for (let i = 1; i < nightsBetween(last, cur); i++) { const n = addNight(last, i), mo = n.slice(0, 7), r = S.rest[h] && S.rest[h].month === mo ? S.rest[h] : (S.rest[h] = {month: mo, used: 0});
-      if (r.used < 2) { r.used++; (S.restNights[h] = S.restNights[h] || []).push(n); S.restNights[h] = S.restNights[h].slice(-14); notes.push({h, left: 2 - r.used}); } else { S.fading[h] = true; S.streak[h] = 0; } } });
+      if (r.used < 2) { r.used++; (S.restNights[h] = S.restNights[h] || []).push(n); S.restNights[h] = S.restNights[h].slice(-400); notes.push({h, left: 2 - r.used}); } else { S.fading[h] = true; S.streak[h] = 0; } } });
   if (gap >= 7) { S.welcome = {night: cur, away: gap - 1, seen: false}; S.fading = {}; S.restNote = null; }
   const keptN = notes.filter(n => !S.fading[n.h]); if (gap < 7) S.restNote = keptN.length ? keptN[keptN.length - 1] : null; S.today = {}; S.night = cur; save(); return true; }
 /* ---------- reminders ----------
@@ -705,10 +751,10 @@ function checkReminders() { if (!S.chosen.length || permState() !== 'granted') r
   S.notified = S.notified || {};
   S.chosen.forEach(h => { const r = S.rem[h]; if (!r || r.on === false || (S.paused || {})[h] || S.today[h] || S.notified[h] === nk) return;
     const [hh, mm] = (r.time || '21:00').split(':').map(Number), at = hh * 60 + mm, late = mins - at;
-    if (late >= 0 && late < 180 && !(now.getHours() < 4 && at > 4 * 60)) { S.notified[h] = nk; save(); notify(`Time to light ${h}`, `${S.kept[h] || 'Your constellation'} is waiting for tonight’s star.`, 'lumina-' + h); } }); }
+    if (late >= 0 && late < 180) { S.notified[h] = nk; save(); notify(`Time to light ${h}`, `${S.kept[h] || 'Your constellation'} is waiting for tonight’s star.`, 'lumina-' + h); } }); }
 const restLeft = h => { const mo = nightKey().slice(0, 7), r = S.rest[h]; return 2 - (r && r.month === mo ? r.used : 0); };
 const doubleTonight = () => S.welcome && S.welcome.night === nightKey();
-function nightDate() { const d = new Date(), late = d.getHours() < 4; if (late) d.setDate(d.getDate() - 1);
+function nightDate() { const d = new Date(), late = false;
   return {late, txt: d.toLocaleDateString('en-GB', {weekday:'short', day:'2-digit', month:'short'}).replace(',', '').toUpperCase().replace(/ /g, ' · ')}; }
 function tonightHTML(mode, newFor) {
   const nd = nightDate(), n = S.chosen.length, w = n === 3 ? 96 : 120;
@@ -724,7 +770,7 @@ function tonightHTML(mode, newFor) {
 ${done ? svgI('<path d="M5 12.5l4.5 4.5L19 7.5"/>', '#f8f7ff', 18).replace('<svg ', '<svg class="chk" ') : (guided ? `<svg class="ring" aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="#3a4766" stroke-width="2"/><circle class="p" cx="13" cy="13" r="10" fill="none" stroke="#a9c4ff" stroke-width="2" stroke-linecap="round" stroke-dasharray="62.8" stroke-dashoffset="62.8" transform="rotate(-90 13 13)"/></svg>` : (dbl ? `<span class="x2">${STARI.replace('currentColor', '#e2d2a2')}×2</span>` : '<span class="meta">Hold</span>'))}</span>
 <span class="week">${'<i></i>'.repeat(6)}<i class="${done ? 'l' : 't'}"></i></span></button>`; }).join('');
   const litN = S.chosen.filter(h => S.today[h]).length;
-  return `<div class="thead"><span class="date">${nd.txt}${nd.late ? '<span class="chip">OPEN UNTIL 04:00</span>' : ''}${mode === 'tonight' && !S.hint ? `<span class="litc"> · ${litN} OF ${n} LIT</span>` : ''}</span><h1 style="font-size:40px;line-height:1">Tonight</h1></div>
+  return `<div class="thead"><span class="date">${nd.txt}${mode === 'tonight' && !S.hint ? `<span class="litc"> · ${litN} OF ${n} LIT</span>` : ''}</span><div class="trow"><h1 style="font-size:40px;line-height:1">Tonight</h1>${mode === 'tonight' ? `<button class="addh" data-go="add" aria-label="Add a habit">${svgI('<path d="M12 5v14M5 12h14"/>', '#e8ecf5', 20)}</button>` : ''}</div></div>
 <section class="sky2" aria-label="Your sky"><div class="skyin"><svg aria-hidden="true" width="342" height="250" style="position:absolute;inset:0;overflow:visible">${grid}</svg>${consts}</div></section>${mode === 'tonight' && showBanner() && !S.restNote ? bannerHTML() : ''}<div class="tiles" id="tiles">${tiles}</div>`;
 }
 R.first = () => `<div class="screen first tn n${S.chosen.length}">${tonightHTML('first')}<div class="dim"></div>
@@ -746,14 +792,14 @@ R.detail = () => { const h = S.detailFor || S.chosen[0], c = S.kept[h], k = C[c]
 <ol style="margin:8px 0 0;padding:0 var(--p);list-style:none">${rows}</ol>
 <p class="small" style="margin:0;padding:16px var(--p) 32px;color:var(--soft)">${FACT[c]}</p></div>`; };
 const TABS_DUMMY = 0;
-const tabs = cur => `<nav class="tabs" aria-label="Main">${[['Tonight','<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'],['Atlas','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>'],['Add','<path d="M12 5v14M5 12h14"/>'],['Settings','<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>']].map(([l, p], i) => `<button data-tab="${l}" ${l === cur ? 'aria-current="page"' : ''}>${svgI(p, 'currentColor', 22)}${l}</button>`).join('')}</nav>`;
+const tabs = cur => `<nav class="tabs" aria-label="Main">${[['Tonight','<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'],['Atlas','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>'],['Trends','<path d="M4 19h16"/><path d="M6 15l4-5 3 3 5-7"/>'],['Settings','<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>']].map(([l, p], i) => `<button data-tab="${l}" ${l === cur ? 'aria-current="page"' : ''}>${svgI(p, 'currentColor', 22)}${l}</button>`).join('')}</nav>`;
 const MOON = svgI('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', '#a9c4ff', 18);
 const restNoteHTML = () => { const n = S.restNote; if (!n || !S.chosen.includes(n.h)) return ''; return `<div class="note" role="status"><span class="ic">${MOON}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:500;font-size:15px">Rest day used for ${esc(n.h)}</span><span class="small">Your glow held. ${n.left} rest day${n.left === 1 ? '' : 's'} left this month.</span></span><button class="iconbtn" id="notex" aria-label="Dismiss">${svgI('<path d="M7 7l10 10M17 7L7 17"/>', '#8c97ad', 16)}</button></div>`; };
 const STAR2 = `<span style="display:inline-flex;gap:3px">${STARI.replace('currentColor', '#e2d2a2')}${STARI.replace('currentColor', '#e2d2a2')}</span>`;
 const welcomeSheet = () => `<div class="scrim" data-wbx="1"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Welcome back"><span class="grab"></span>
 <div style="display:flex;flex-direction:column;gap:8px"><span class="kick">${S.welcome.away} nights away</span><span class="stitle">Welcome back</span></div>
 <p class="body" style="margin:0">Nothing was lost while you were away. To help you catch up, tonight’s check-ins light two stars each.</p>
-<div style="display:flex;align-items:center;gap:16px;padding:16px;border-radius:20px;background:var(--bg);box-shadow:0 0 0 1px var(--edge)">${STAR2}<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:500">Two stars per check-in</span><span class="small">Tonight only, until 04:00</span></span></div>
+<div style="display:flex;align-items:center;gap:16px;padding:16px;border-radius:20px;background:var(--bg);box-shadow:0 0 0 1px var(--edge)">${STAR2}<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:500">Two stars per check-in</span><span class="small">Tonight only, until midnight</span></span></div>
 <button class="btn" data-wbx="1">Got it</button></div>`;
 const fadeSheet = h => { const c = S.kept[h], ks = [...Array(7)].map((_, i) => addNight(nightKey(), i - 6));
   const dots = ks.map((k, i) => `<span><i class="${(S.litNights[h] || []).includes(k) ? 'l' : (S.restNights[h] || []).includes(k) ? 'r' : i === 6 ? 't' : ''}"></i>${keyDate(k).toLocaleDateString('en-GB', {weekday: 'short'}).slice(0, 2).toUpperCase()}</span>`).join('');
@@ -777,7 +823,7 @@ R.iosrem = () => R.tonight() + sheet('Welcome back', `<p class="body">Lumina is 
 
 /* ---------- Atlas: planisphere ---------- */
 const ATL = {rot: 0, sel: null};
-const PLAN = [['Ursa Minor',140,130,46,40],['Big Dipper',57,70,70,44],['Cassiopeia',187,56,70,42],['Cygnus',231,150,54,66],['Lyra',201,232,36,50],['Corona Borealis',69,160,52,32],
+const PLAN = [['Ursa Minor',140,130,46,40],['Scorpius',62,58,38,62],['Cassiopeia',187,56,70,42],['Cygnus',231,150,54,66],['Lyra',201,232,36,50],['Corona Borealis',69,160,52,32],
   ['Leo',29,222,66,46],['Delphinus',151,262,34,36],['Triangulum',123,34,32,30],['Aries',84,270,44,26],['Orion',14,118,34,46],['Crux',112,288,22,24]];
 function inSky(c) { const h = S.chosen.find(x => S.kept[x] === c); return h ? (S.lit[h] || 0) : null; }
 function planGroup(c, x, y, w, h, rs = .32) {
@@ -788,7 +834,7 @@ function planGroup(c, x, y, w, h, rs = .32) {
     out += on ? `<circle cx="${x + px*sx}" cy="${y + py*sy}" r="${r*2.4}" fill="${cc}" opacity=".18"/><circle cx="${x + px*sx}" cy="${y + py*sy}" r="${r}" fill="${cc}"/>` : `<circle cx="${x + px*sx}" cy="${y + py*sy}" r="1.1" fill="#8c97ad" opacity=".6"/>`; });
   return `<g class="pc ${col}" style="--i:${PLAN.concat(typeof MAPP !== 'undefined' ? MAPP : []).findIndex(p => p[0] === c) % 12}" data-atlas="${c}" role="button" tabindex="0" aria-label="${c}${col === 'gold' ? ', collected' : (col === 'prog' ? ', in your sky' : '')}"><rect x="${x - 6}" y="${y - 6}" width="${w + 12}" height="${h + 12}" fill="transparent"/>${out}</g>`;
 }
-const MAPP = [['Ursa Minor',150,40,80,70],['Big Dipper',20,70,110,66],['Cassiopeia',262,64,104,60],['Corona Borealis',30,214,80,50],['Lyra',204,200,56,76],['Cygnus',288,176,76,96],
+const MAPP = [['Ursa Minor',150,40,80,70],['Scorpius',36,66,70,112],['Cassiopeia',262,64,104,60],['Corona Borealis',30,214,80,50],['Lyra',204,200,56,76],['Cygnus',288,176,76,96],
   ['Delphinus',300,326,50,54],['Leo',40,330,110,74],['Triangulum',196,330,50,46],['Aries',240,420,70,40],['Orion',128,430,90,110],['Crux',40,470,56,66]];
 R.atlas = () => { const n = Object.keys(S.collected).length;
   const grid = [60,150,240,330,420,510].map(y => `<path d="M-40 ${y} Q195 ${y-60} 430 ${y}" fill="none" stroke="#a9c4ff" stroke-width=".5" opacity=".1"/>`).join('') + [15,90,165,240,315,390].map(x => `<path d="M${x} 0 Q${x + (x-195)*.2} 300 ${x + (x-195)*.45} 600" fill="none" stroke="#a9c4ff" stroke-width=".5" opacity=".1"/>`).join('');
@@ -798,7 +844,7 @@ R.atlas = () => { const n = Object.keys(S.collected).length;
   const last = Object.entries(S.collected).sort((a, b) => 0).pop();
   const panel = last ? `<button class="mappanel" data-open="${last[0]}"><span style="width:44px;height:32px;flex:none">${figure(last[0], 44, 30, C[last[0]].pts.length, {gold:true, all:true, scale:.3})}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px;text-align:left"><span style="font-weight:500">${last[0]}</span><span class="meta">Collected ${last[1]}</span></span><span style="color:var(--goldhi);font-weight:500;font-size:14px">View card</span></button>`
     : `<div class="mappanel" style="justify-content:center"><span class="small" style="color:var(--soft)">Finish a constellation to collect it here.</span></div>`;
-  return `<div class="screen"><div class="thead" style="flex-direction:row;align-items:flex-end;justify-content:space-between;padding-top:6px"><h1 style="font-size:40px;line-height:1">Sky Atlas</h1><span class="meta" style="color:var(--gold);letter-spacing:.14em;padding-bottom:6px">${n} of 88</span></div>
+  return `<div class="screen"><div class="thead" style="flex-direction:row;align-items:flex-end;justify-content:space-between;padding-top:6px"><h1 style="font-size:40px;line-height:1">Sky Atlas</h1><span class="meta" style="color:var(--gold);letter-spacing:.14em;padding-bottom:6px">${n} of ${Object.keys(C).length}</span></div>
 <svg class="starmap" viewBox="0 0 390 600" role="group" aria-label="Star map of your constellations"><defs><radialGradient id="mw"><stop offset="0" stop-color="#c9d6ff" stop-opacity=".14"/><stop offset=".5" stop-color="#c9d6ff" stop-opacity=".05"/><stop offset="1" stop-color="#c9d6ff" stop-opacity="0"/></radialGradient></defs>
 ${milky}${grid}${MAPP.map(([c, x, y, w, h]) => planGroup(c, x, y, w, h, .45)).join('')}${labels}</svg>
 ${panel}${tabs('Atlas')}</div>${ATL.sel ? atlasSheet(ATL.sel) : ''}`; };
@@ -858,8 +904,9 @@ const clearLearn = () => { LRN.timers.forEach(clearTimeout); LRN.timers = []; };
 const nightDust = (n, seed) => { let r = seed; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; return Array.from({length: n}, () => `<circle cx="${(rnd() * 390).toFixed(1)}" cy="${(rnd() * 844).toFixed(1)}" r="${(rnd() * 1.1 + .3).toFixed(2)}" fill="${STARS[Math.floor(rnd() * 6)]}" opacity="${(rnd() * .6 + .15).toFixed(2)}" class="nd" style="animation-delay:${(-rnd() * 6).toFixed(1)}s;animation-duration:${(4 + rnd() * 5).toFixed(1)}s"/>`).join(''); };
 R.learn = () => { const c = ATL.view, k = C[c], n = k.pts.length, X = x => (35 + x * 2.3).toFixed(1), Y = y => (30 + y * 2.6).toFixed(1), nm = NAMES[c] || [];
   const lines = k.e.map(([a, b], i) => `<line class="ll" data-a="${a}" data-b="${b}" x1="${X(k.pts[a][0])}" y1="${Y(k.pts[a][1])}" x2="${X(k.pts[b][0])}" y2="${Y(k.pts[b][1])}" pathLength="1"/>`).join('');
-  const stars = k.pts.map(([x, y], i) => { const r = 1.8 + (k.s[i] || 4) * .45, col = STARS[(k.t || [])[i] || 2], right = x < 60;
-    return `<g class="ls" data-i="${i}"><circle class="lb" cx="${X(x)}" cy="${Y(y)}" r="${(r * 8).toFixed(1)}" fill="url(#lg${(k.t || [])[i] || 2})"/><circle class="lc" cx="${X(x)}" cy="${Y(y)}" r="${r.toFixed(1)}" fill="${col}"/>${nm[i] && n <= 10 ? `<text class="ln" x="${(+X(x) + (right ? 12 : -12)).toFixed(1)}" y="${(+Y(y) + 4).toFixed(1)}" text-anchor="${right ? 'start' : 'end'}">${nm[i]}</text>` : ''}</g>`; }).join('');
+  const cx = k.pts.reduce((m, p) => m + p[0], 0) / n, crowd = i => k.pts.filter((q, j) => j !== i && Math.hypot(q[0] - k.pts[i][0], q[1] - k.pts[i][1]) < 12).length >= 2;
+  const stars = k.pts.map(([x, y], i) => { const r = 1.8 + (k.s[i] || 4) * .45, col = STARS[(k.t || [])[i] || 2], right = x >= cx;
+    return `<g class="ls" data-i="${i}"><circle class="lb" cx="${X(x)}" cy="${Y(y)}" r="${(r * 8).toFixed(1)}" fill="url(#lg${(k.t || [])[i] || 2})"/><circle class="lc" cx="${X(x)}" cy="${Y(y)}" r="${r.toFixed(1)}" fill="${col}"/>${nm[i] && n <= 10 && !crowd(i) ? `<text class="ln" x="${(+X(x) + (right ? 12 : -12)).toFixed(1)}" y="${(+Y(y) + 4).toFixed(1)}" text-anchor="${right ? 'start' : 'end'}">${nm[i]}</text>` : ''}</g>`; }).join('');
   const grads = [0, 1, 2, 3, 4, 5].map(t => `<radialGradient id="lg${t}"><stop offset="0" stop-color="${STARS[t]}" stop-opacity=".6"/><stop offset="1" stop-color="${STARS[t]}" stop-opacity="0"/></radialGradient>`).join('');
   return `<div class="screen night" id="night"><svg class="ndust" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${nightDust(170, 11 + n)}</svg>
 <div class="top" style="position:relative;z-index:2">${LRN.after === 'complete' ? '<span style="width:44px"></span>' : `<button class="iconbtn" id="learnx" aria-label="Close">${svgI('<path d="M6 6l12 12M18 6L6 18"/>', '#e8ecf5', 20)}</button>`}<button class="ghost" id="learnskip" style="color:var(--muted);padding:0 12px">Skip</button></div>
@@ -894,6 +941,32 @@ R.add = () => { const full = S.chosen.length >= 3;
 <button class="btn gilt" id="adddraw" ${ADD.name.trim() ? '' : 'aria-disabled="true"'}>Draw a constellation</button>`;
   return R.tonight() + `<div class="scrim" data-go="tonight"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Add a habit"><span class="grab"></span>${body}</div>`; };
 
+/* ---------- Trends ---------- */
+function habitStats(h) { const nk = nightKey(), lit = new Set(S.litNights[h] || []), rest = new Set(S.restNights[h] || []), kept = k => lit.has(k) || rest.has(k);
+  const days = [...Array(30)].map((_, i) => addNight(nk, i - 29)), start = (S.startedAt ? nightKey(S.startedAt) : days[0]);
+  const active = days.filter(k => k >= start), litN = active.filter(k => lit.has(k)).length;
+  let cur = 0; for (let k = lit.has(nk) ? nk : addNight(nk, -1); kept(k) && cur < 999; k = addNight(k, -1)) cur++;
+  const all = [...lit, ...rest].sort(); let best = 0, run = 0, prev = null; all.forEach(k => { run = prev && nightsBetween(prev, k) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = k; });
+  return {days, lit, rest, active: active.length, litN, pct: active.length ? Math.round(litN / active.length * 100) : 0, cur, best}; }
+R.trends = () => { const hs = S.chosen, st = hs.map(habitStats), nk = nightKey();
+  const nightsAny = new Set(hs.flatMap(h => (S.litNights[h] || []).filter(k => nightsBetween(k, nk) < 30))).size;
+  const best = Math.max(0, ...st.map(x => x.best)), stars = sumLit();
+  const dow = [0, 0, 0, 0, 0, 0, 0]; hs.forEach(h => (S.litNights[h] || []).forEach(k => dow[keyDate(k).getDay()]++)); const totalCk = dow.reduce((a, b) => a + b, 0), bestD = dow.indexOf(Math.max(...dow));
+  const DN = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
+  const cols = [...Array(35)].map((_, i) => addNight(nk, i - 34));
+  const heat = `<div class="heat" role="img" aria-label="Last 5 weeks">${cols.map(k => { const n = hs.filter(h => (S.litNights[h] || []).includes(k)).length, f = hs.length ? n / hs.length : 0; return `<i class="${k === nk ? 'today' : ''}" style="background:${n ? `rgba(226,210,162,${(.3 + f * .7).toFixed(2)});box-shadow:0 0 ${Math.round(f * 10)}px rgba(226,210,162,${(f * .5).toFixed(2)})` : '#1f2840'}"></i>`; }).join('')}</div>`;
+  const stat = (v, l) => `<div class="stat"><span class="sv">${v}</span><span class="meta">${l}</span></div>`;
+  const card = (h, x) => `<section class="tcard"><div style="display:flex;align-items:center;gap:12px">${ico(hIcon(h))}<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:500">${esc(h)}</span><span class="meta">${S.kept[h] || ''}</span></span><span class="tpct">${x.pct}<small>%</small></span></div>
+<div class="strip" role="img" aria-label="${esc(h)}: ${x.litN} of the last ${x.active} nights">${x.days.map(k => `<i class="${x.lit.has(k) ? 'l' : x.rest.has(k) ? 'r' : k === nk ? 't' : ''}"></i>`).join('')}</div>
+<div class="tmeta"><span><b>${x.cur}</b> night streak</span><span><b>${x.best}</b> best</span><span><b>${restLeft(h)}</b> rest day${restLeft(h) === 1 ? '' : 's'} left</span></div></section>`;
+  const empty = !totalCk ? `<p class="body" style="margin:16px var(--p) 0;color:var(--soft)">Your trends appear after your first few nights. Light a star tonight to begin.</p>` : '';
+  return `<div class="screen" style="overflow:auto;padding-bottom:120px"><div class="thead" style="flex-direction:row;align-items:flex-end;justify-content:space-between;padding-top:6px"><h1 style="font-size:40px;line-height:1">Trends</h1><span class="meta" style="padding-bottom:6px">Last 30 nights</span></div>
+<section class="statcard"><div style="display:flex">${stat(nightsAny, 'Nights kept')}${stat(best, 'Best streak')}${stat(stars, 'Stars lit')}</div></section>
+${empty}
+${totalCk ? `<section class="tsec"><div class="tsh"><span class="meta slabel" style="margin:0">Five weeks</span>${totalCk >= 7 ? `<span class="small" style="color:var(--soft)">Strongest on ${DN[bestD]}</span>` : ''}</div>${heat}<div class="legend"><span><i style="background:#1f2840;border-radius:5px"></i>None</span><span><i style="background:rgba(226,210,162,.55);border-radius:5px"></i>Some</span><span><i style="background:#e2d2a2;border-radius:5px"></i>All habits</span></div></section>` : ''}
+<section class="tsec"><span class="meta slabel" style="margin:0 0 8px">By habit</span>${hs.map((h, i) => card(h, st[i])).join('')}<div class="legend" style="margin-top:4px"><span><i class="lg-l"></i>Lit</span><span><i class="lg-r"></i>Rest day</span><span><i style="background:var(--edge)"></i>Missed</span></div></section>
+</div>${tabs('Trends')}`; };
+
 /* ---------- Settings (S21 B) ---------- */
 let confirmReset = false, remsOpen = false;
 const sumLit = () => S.chosen.reduce((n, h) => n + (S.lit[h] || 0), 0) + Object.keys(S.collected).filter(c => !Object.values(S.kept).includes(c)).reduce((n, c) => n + C[c].pts.length, 0);
@@ -922,6 +995,7 @@ ${row('Privacy', '', 'Everything stays on this phone', 'id="privacy"', true)}</d
 <div class="srow2"><span style="flex:1;font-weight:500">Platform</span><span style="display:flex;gap:8px"><button class="sugg" data-platset="android" aria-pressed="${S.platform === 'android'}">Android</button><button class="sugg" data-platset="ios" aria-pressed="${S.platform === 'ios'}">iPhone</button></span></div>
 ${row('Copy diagnostics', val(LOG.length ? LOG.length + ' errors' : 'None'), '', 'id="diag"')}
 <div class="srow2"><button class="dangerbtn" id="reset" style="width:100%">Reset prototype and start over</button></div></div></section>
+<a class="credit" style="padding:28px 0 8px" href="https://github.com/whattamenon" target="_blank" rel="noopener">Built by @whattamenon</a>
 </div>${tabs('Settings')}${remsOpen ? `<div class="scrim" data-closerems="1"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Reminders"><span class="grab"></span><span class="stitle">Reminders</span>
 <div class="sgroup">${S.chosen.map(h => { const r = S.rem[h] || (S.rem[h] = {on: true, time: '21:00'}); return `<div class="srow2"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:500">${esc(h)}</span><span class="small">${S.kept[h] || ''}</span></span><input type="time" value="${r.time}" data-time="${esc(h)}" aria-label="${esc(h)} reminder time" ${r.on ? '' : 'disabled'} class="tinput" style="opacity:${r.on ? 1 : .4}"><button class="sw" role="switch" aria-checked="${r.on}" aria-label="${esc(h)} reminder" data-sw="${esc(h)}"><span><i>${KNOB}</i></span></button></div>`; }).join('')}</div>
 <div class="remnote"><span class="small">${{granted: 'Notifications are on. They arrive while Lumina is open or running in the background.', denied: 'Notifications are blocked. Turn them on for this site in your browser settings.', default: 'Notifications are off.', unsupported: 'This browser can’t show notifications.'}[permState()]}</span>${permState() === 'granted' ? '<button class="ghost" id="testnote" style="color:var(--line);height:44px">Send a test</button>' : permState() === 'default' ? '<button class="ghost" id="askperm" style="color:var(--line);height:44px">Turn on</button>' : ''}</div>
@@ -932,7 +1006,7 @@ ${row('Copy diagnostics', val(LOG.length ? LOG.length + ' errors' : 'None'), '',
 <div style="display:flex;flex-direction:column;gap:8px"><button class="btn" id="restoreyes">Restore</button><button class="btn2" data-cancelrestore="1">Keep current sky</button></div></div>` : ''}`; };
 
 /* ---------- New sky layer (S14 B) ---------- */
-const LAYERS = [[1, 'The Milky Way', 'Our galaxy, edge-on'], [5, 'The planets', 'Wanderers among the stars'], [12, 'Aurora', 'Light at the poles'], [88, 'Full sky', 'Every constellation']];
+const LAYERS = [[1, 'The Milky Way', 'Our galaxy, edge-on'], [4, 'The planets', 'Wanderers among the stars'], [8, 'Aurora', 'Light at the poles'], [12, 'Full sky', 'Every constellation']];
 R.layer = () => { const n = Object.keys(S.collected).length, i = Math.max(0, LAYERS.findIndex(l => l[0] === S.layerAt)), L = LAYERS[i];
   const mil = `<div style="position:relative"><span aria-hidden="true" style="position:absolute;left:12%;right:12%;top:6px;height:1px;background:var(--edge)"></span><ol class="miles">${LAYERS.map(([k, t]) => { const on = n >= k; return `<li><span class="md ${on ? 'on' : ''}"></span><span style="font-weight:500;font-size:12px;color:${on ? 'var(--text)' : 'var(--soft)'}">${t.replace('The ', '').replace(/^./, ch => ch.toUpperCase())}</span><span class="meta" style="font-size:10px;color:${on ? 'var(--gold)' : 'var(--muted)'}">${on ? 'Unlocked' : 'At ' + k}</span></li>`; }).join('')}</ol></div>`;
   return `<div class="screen"><div class="top"><button class="iconbtn" data-go="atlas" aria-label="Close">${svgI('<path d="M6 6l12 12M18 6L6 18"/>', '#e8ecf5', 20)}</button></div>
@@ -1015,9 +1089,9 @@ function pickRestore() { const i = document.createElement('input'); i.type = 'fi
   f.text().then(t => { const j = JSON.parse(t); if (!valid(j) || (j.app && j.app !== 'lumina')) throw new Error('not a backup'); restoreData = migrate(j); render(); }).catch(e => { logErr('restore', e); toast('That file isn’t a Lumina backup.'); }); }; i.click(); }
 
 /* ---------- render + events ---------- */
-function seed() { if (!S.chosen.length) { S.chosen = ['Exercise', 'Reading']; S.habits = []; } S.chosen.forEach((h, i) => { if (!S.kept[h]) { const pool = Object.keys(C).filter(c => !Object.values(S.kept).includes(c)); S.kept[h] = pool[i === 0 ? 0 : 0]; } }); }
+function seed() { if (!S.chosen.length) { S.chosen = ['Exercise', 'Reading']; S.habits = []; } S.chosen.forEach((h, i) => { if (!S.kept[h]) { const pool = Object.keys(C).filter(c => !Object.values(S.kept).includes(c)); S.kept[h] = shuffle(pool)[0]; } }); }
 function go(s) {
-  if (['reminders','allow','sound','first','firstlit','install','iosrem','tonight','detail','atlas','add','settings','edit','del','layer','complete','aview','learn','story'].includes(s)) seed();
+  if (['reminders','allow','sound','first','firstlit','install','iosrem','tonight','detail','atlas','add','settings','edit','del','layer','complete','aview','learn','story','trends'].includes(s)) seed();
   if (s === 'tonight') rollover();
   if (s === 'draw' && !S.chosen.length) return;
   if (s === 'draw' && S.screen !== 'draw') { if (S.draw >= S.chosen.length) S.draw = 0; D = null; }
@@ -1042,6 +1116,15 @@ function countUp() { app.querySelectorAll('.sv').forEach(el => { const to = +el.
 function animateOut(cb) { const sh = app.querySelector('.sheet'); if (!sh || REDUCED) return cb(); sh.classList.add('out'); const sc = app.querySelector('.scrim'); sc && sc.classList.add('out'); setTimeout(cb, 200); }
 function dealIn() { const f = $('#fan'); if (!f) return; [0, 1, 2].forEach(o => setTimeout(() => HX.play('deal'), 120 + o * 90 + 360)); if (REDUCED) return; const kids = [...f.children]; kids.forEach(el => { el.style.transition = 'none'; el.style.transform = 'translateY(420px) rotate(0deg)'; el.style.opacity = 0; }); requestAnimationFrame(() => requestAnimationFrame(() => kids.forEach((el, i) => setTimeout(() => { el.style.transition = 'transform .62s var(--eo), opacity .3s ease'; el.style.opacity = 1; const sl = D.slots[i]; el.style.transform = sl === 0 ? 'rotate(0deg)' : `rotate(${sl*12}deg)`; setTimeout(() => el.style.transition = '', 650); }, 120 + [1, 2, 0][[-1, 1, 0].indexOf(D.slots[i])] * 90)))); }
 let toastT;
+const ORD = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+function starToast(c, idx, add = 1) { const nm = NAMES[c] || [], k = C[c], names = [nm[idx], add === 2 ? nm[idx + 1] : null].filter(Boolean);
+  const old = app.querySelector('.toast'); old && old.remove(); const d = document.createElement('div'); d.className = 'toast startoast'; d.setAttribute('role', 'status');
+  d.innerHTML = `<span class="sti">${STARI.replace('currentColor', '#e2d2a2')}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px;text-align:left"><b>${names.length ? names.join(' and ') + (names.length > 1 ? ' are' : ' is') + ' lit' : 'A new star is lit'}</b><span class="meta">${c} · ${ORD(idx + add)} of ${k.pts.length} stars</span></span>`;
+  app.firstElementChild.appendChild(d); clearTimeout(toastT); toastT = setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 200); }, 3400); }
+function undoLight(h) { const u = (S.undo || {})[h], c = S.kept[h];
+  if (!u || u.nk !== nightKey()) { toast('Only tonight’s check-in can be undone'); return; }
+  const gone = (NAMES[c] || [])[u.lit] ; S.lit[h] = u.lit; S.charge[h] = u.charge; S.dates[h] = u.dates; S.lastLit[h] = u.lastLit; S.streak[h] = u.streak; S.litNights[h] = u.litNights; if (u.fading) S.fading[h] = true;
+  S.today[h] = false; delete S.undo[h]; save(); HX.play('off', {gesture: true}); render(); toast(gone ? `Undone. ${gone} is dark again.` : 'Undone'); }
 function toast(msg) { const old = app.querySelector('.toast'); old && old.remove(); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = msg; app.firstElementChild.appendChild(d); clearTimeout(toastT); toastT = setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 200); }, 2600); }
 
 app.addEventListener('click', e => { const sp = e.target.closest('#splash'); if (sp && !sp.classList.contains('skip') && !e.target.closest('button')) { sp.classList.add('skip'); S.splashSeen = true; save(); return; }
@@ -1107,7 +1190,7 @@ app.addEventListener('click', e => { const sp = e.target.closest('#splash'); if 
   if (t.id === 'restoreyes') { const prev = JSON.stringify(S); try { localStorage.setItem('lumina-before-restore', prev); } catch(_) {} S = Object.assign(fresh(), restoreData, {screen: 'tonight'}); restoreData = null; D = null; save(); toast('Sky restored'); return go('tonight'); }
   if (t.id === 'diag') { const txt = JSON.stringify({ua: navigator.userAgent, v: S.v, savedAt: S.savedAt, persisted: S.persisted, log: LOG}, null, 1); try { navigator.clipboard.writeText(txt).then(() => toast('Diagnostics copied'), () => toast('Couldn’t copy')); } catch(e) { toast('Couldn’t copy'); } return; }
   if (t.id === 'hintx') { S.hint = false; save(); const h = $('#hint'); h && h.remove(); return; }
-  if (t.dataset.tab) return go({Tonight:'tonight', Atlas:'atlas', Add:'add', Settings:'settings'}[t.dataset.tab]);
+  if (t.dataset.tab) return go({Tonight:'tonight', Atlas:'atlas', Trends:'trends', Settings:'settings'}[t.dataset.tab]);
 });
 app.addEventListener('submit', e => { e.preventDefault(); const v = $('#own').value.trim(); if (!v || S.chosen.length >= 3) return; if (!S.habits.includes(v) && !SUGG.includes(v)) S.habits.push(v); if (!S.chosen.includes(v)) S.chosen.push(v); save(); render(); });
 app.addEventListener('change', e => { const h = e.target.dataset.time; if (h) { S.rem[h].time = e.target.value; save(); } if (e.target.id === 'addtime') ADD.time = e.target.value; });
@@ -1131,7 +1214,7 @@ function flipAll() { D.busy = true; HX.play('flip', {gesture: true}); const fan 
   setTimeout(() => { fan.classList.add('up'); kids.forEach((el, i) => { if (D.slots[i] === 0) { el.classList.add('sel'); el.style.transform = 'rotate(0deg) translateY(-72px)'; } else el.style.opacity = .7; }); }, 620);
   setTimeout(() => { D.flipped = true; D.busy = false; render(); }, 1080); }
 function cardTap(slot) { if (D.busy) return; if (D.flipped) return; if (slot !== 0) return bringToCentre(slot); flipAll(); }
-function starsChoose() { if (D.busy) return; D.stars = true; D.busy = true; const pick = [-1, 0, 1][Math.floor(Math.random()*3)]; if (pick !== 0) bringToCentre(pick); setTimeout(() => { D.busy = false; flipAll(); }, pick ? 380 : 0); }
+function starsChoose() { if (D.busy) return; D.stars = true; D.busy = true; const pick = [-1, 0, 1][rand(3)]; if (pick !== 0) bringToCentre(pick); setTimeout(() => { D.busy = false; flipAll(); }, pick ? 380 : 0); }
 function reshuffle() { HX.play('shuffle', {gesture: true}); const h = S.chosen[S.draw]; S.reshuffles[h] = true; save(); newDraw(); render();
   const f = $('#fan'); [...f.children].forEach(el => { el.style.transition = 'none'; el.style.transform = 'rotate(0deg) translateY(360px)'; el.style.opacity = 0; });
   requestAnimationFrame(() => requestAnimationFrame(() => [...f.children].forEach((el, i) => setTimeout(() => { el.style.transition = ''; el.style.opacity = 1; const sl = D.slots[i]; el.style.transform = sl === 0 ? 'rotate(0deg)' : `rotate(${sl*12}deg)`; }, i * 60)))); }
@@ -1143,9 +1226,10 @@ function bindHold() {
   app.querySelectorAll('.tile').forEach(tile => {
     let timer = null, start = 0, held = false, tapOnly = false;
     const h = tile.dataset.tile;
-    const down = e => { if (!h || (S.today[h] && S.screen !== 'tonight') || (S.screen === 'first' && h !== S.chosen[0]) || S.screen === 'install' || S.screen === 'iosrem') return; e.preventDefault(); start = performance.now(); held = false; if (S.today[h]) { tapOnly = true; return; } tile.classList.add('holding'); HX.holding = true; HX.play('swell');
+    const down = e => { if (!h || (S.today[h] && S.screen !== 'tonight') || (S.screen === 'first' && h !== S.chosen[0]) || S.screen === 'install' || S.screen === 'iosrem') return; e.preventDefault(); start = performance.now(); held = false; if (S.today[h]) { tapOnly = true; if (S.undo && S.undo[h] && S.undo[h].nk === nightKey()) { tile.classList.add('undoing'); timer = setTimeout(() => { held = true; tapOnly = false; tile.classList.remove('undoing'); undoLight(h); }, 800); } return; } tile.classList.add('holding'); HX.holding = true; HX.play('swell');
       timer = setTimeout(() => { held = true; HX.holding = false; tile.classList.remove('holding'); light(h); }, 450); };
-    const up = () => { if (!start) return; const dt = performance.now() - start; start = 0; if (tapOnly) { tapOnly = false; if (dt < 600) { S.detailFor = h; go('detail'); } return; } clearTimeout(timer); tile.classList.remove('holding'); HX.holding = false;
+    const up = () => { if (!start) return; const dt = performance.now() - start; start = 0; if (tapOnly) { tapOnly = false; clearTimeout(timer); tile.classList.remove('undoing'); if (dt < 250) { S.detailFor = h; go('detail'); } else if (dt < 800 && S.undo && S.undo[h]) toast('Keep holding to undo tonight’s star'); return; }
+      if (held && !tile.isConnected) return; clearTimeout(timer); tile.classList.remove('holding'); HX.holding = false;
       if (held) return; HX.stop(); if (dt >= 200) HX.play('early', {gesture: true});
       if (dt < 200 && S.screen === 'tonight') { S.detailFor = h; return go('detail'); }
       if (S.screen === 'first') { $('#cb').textContent = 'Almost'; $('#cs').textContent = 'Hold until the ring fills.'; }
@@ -1158,25 +1242,27 @@ function bindHold() {
 }
 function light(h) {
   const c = S.kept[h], k = C[c], idx = S.lit[h] || 0; if (idx >= k.pts.length) return;
-  const nk = nightKey(), prev = S.lastLit[h]; S.streak[h] = prev && nightsBetween(prev, nk) === 1 ? (S.streak[h] || 0) + 1 : (prev === nk ? (S.streak[h] || 1) : 1); S.lastLit[h] = nk; delete S.fading[h]; (S.litNights[h] = S.litNights[h] || []); if (!S.litNights[h].includes(nk)) S.litNights[h] = S.litNights[h].concat(nk).slice(-14); if (S.night !== nk) S.night = nk; askPersistOnce();
+  (S.undo = S.undo || {})[h] = {nk: nightKey(), lit: S.lit[h] || 0, charge: S.charge[h] || 0, dates: (S.dates[h] || []).slice(), lastLit: S.lastLit[h] || null, streak: S.streak[h] || 0, litNights: (S.litNights[h] || []).slice(), fading: !!S.fading[h]};
+  const nk = nightKey(), prev = S.lastLit[h]; S.streak[h] = prev && nightsBetween(prev, nk) === 1 ? (S.streak[h] || 0) + 1 : (prev === nk ? (S.streak[h] || 1) : 1); S.lastLit[h] = nk; delete S.fading[h]; (S.litNights[h] = S.litNights[h] || []); if (!S.litNights[h].includes(nk)) S.litNights[h] = S.litNights[h].concat(nk).slice(-400); if (S.night !== nk) S.night = nk; askPersistOnce();
   S.today[h] = true; S.charge[h] = (S.charge[h] || 0) + 1;
   if (S.charge[h] < need(h, idx)) { save(); HX.play('gather', {gesture: true}); softTick(); app.innerHTML = R.tonight(); app.firstElementChild.style.animation = 'none'; bindHold(); fitSky();
     const left = need(h, idx) - S.charge[h]; toast(`Your next star is gathering light. ${left} more night${left > 1 ? 's' : ''}.`);
     if (S.chosen.every(x => S.today[x] || (S.paused || {})[x])) setTimeout(() => { shoot(true); }, 900); return; }
   S.charge[h] = 0; const add = doubleTonight() && idx + 1 < k.pts.length ? 2 : 1; S.lit[h] = idx + add; if (add === 2) (S.dates[h] = S.dates[h] || [])[idx + 1] = new Date().toLocaleDateString('en-GB', {day:'2-digit', month:'short'}).toUpperCase(); (S.dates[h] = S.dates[h] || [])[idx] = new Date().toLocaleDateString('en-GB', {day:'2-digit', month:'short'}).toUpperCase(); save();
   HX.play(idx > 0 ? 'lightLine' : 'ignite', {gesture: true}); chime(k.pts[idx][1]);
+  if (S.screen !== 'first' && S.lit[h] < k.pts.length) setTimeout(() => starToast(c, idx, add), 450);
   if (S.screen === 'first') { S.screen = 'firstlit'; save(); app.innerHTML = R.firstlit(); fitSky(); return; }
   app.innerHTML = R.tonight(h); bindHold(); fitSky(); const tl = app.querySelector(`.tile[data-tile="${CSS.escape(h)}"]`); if (tl && !REDUCED) { tl.classList.add('justlit'); }
-  if (S.lit[h] >= k.pts.length) { S.collected[c] = S.dates[h][S.lit[h] - 1] || S.dates[h][idx]; (S.collectedBy = S.collectedBy || {})[c] = h; S.nightsFor = S.nightsFor || {}; S.nightsFor[c] = (S.dates[h] || []).filter(Boolean).length; (S.starDates = S.starDates || {})[c] = (S.dates[h] || []).slice(); S.startedOn = S.startedOn || {}; const nC = Object.keys(S.collected).length; if ([1, 5, 12, 88].includes(nC)) S.layerAt = nC, S.layerPending = true; S.completeFor = h; save(); setTimeout(() => { ATL.view = S.aview = c; LRN.after = 'complete'; go('learn'); HX.play('reveal'); }, REDUCED ? 300 : 1300); return; }
+  if (S.lit[h] >= k.pts.length) { S.collected[c] = S.dates[h][S.lit[h] - 1] || S.dates[h][idx]; (S.collectedBy = S.collectedBy || {})[c] = h; S.nightsFor = S.nightsFor || {}; S.nightsFor[c] = (S.dates[h] || []).filter(Boolean).length; (S.starDates = S.starDates || {})[c] = (S.dates[h] || []).slice(); S.startedOn = S.startedOn || {}; const nC = Object.keys(S.collected).length; if (LAYERS.some(l => l[0] === nC)) S.layerAt = nC, S.layerPending = true; S.completeFor = h; delete S.undo[h]; save(); setTimeout(() => { ATL.view = S.aview = c; LRN.after = 'complete'; go('learn'); HX.play('reveal'); }, REDUCED ? 300 : 1300); return; }
   if (S.chosen.every(x => S.today[x] || (S.paused || {})[x])) setTimeout(() => { shoot(true); HX.play('allLit'); toast('A shooting star. Everything lit tonight.'); }, 900);
 }
 
 /* dev panel */
 const dev = $('#dev'), devbtn = $('#devbtn');
-const SCREENS = [['welcome','Welcome'],['habits','Choose habits'],['draw','Card draw'],['reminders','Reminders'],['allow','Allow notifications (Android)'],['sound','Sound'],['first','First star, hold'],['firstlit','First star lit'],['install','Add to home screen'],['iosrem','iPhone: reminders on first open'],['tonight','Tonight'],['detail','Constellation detail'],['atlas','Sky Atlas'],['aview','Atlas constellation view'],['learn','Learn more (night sky)'],['story','Constellation story'],['add','Add a habit'],['settings','Settings'],['layer','New sky layer'],['edit','Edit habit'],['del','Delete habit']];
+const SCREENS = [['welcome','Welcome'],['intro','How it works'],['habits','Choose habits'],['draw','Card draw'],['reminders','Reminders'],['allow','Allow notifications (Android)'],['sound','Sound'],['first','First star, hold'],['firstlit','First star lit'],['install','Add to home screen'],['iosrem','iPhone: reminders on first open'],['tonight','Tonight'],['detail','Constellation detail'],['atlas','Sky Atlas'],['aview','Atlas constellation view'],['learn','Learn more (night sky)'],['story','Constellation story'],['add','Add a habit'],['trends','Trends'],['settings','Settings'],['layer','New sky layer'],['edit','Edit habit'],['del','Delete habit']];
 function devHTML() { return `<p>JUMP TO</p>${SCREENS.map(([s, l]) => `<button data-dev="${s}">${l}</button>`).join('')}
 <p>PLATFORM</p><button data-plat="android">Android ${S.platform === 'android' ? '✓' : ''}</button><button data-plat="ios">iPhone ${S.platform === 'ios' ? '✓' : ''}</button>
-<p>TONE</p>${TONES.map(([id, nm]) => `<button data-tonedev="${id}">${nm} ${S.tone === id ? '✓' : ''}</button>`).join('')}<p>ATLAS</p><button data-dev="collect">Demo: 3 collected</button><button data-dev="banner">Show backup banner</button><p>TONIGHT</p><button data-dev="newnight">Start a new night</button><button data-dev="miss2">Miss 2 nights (rest days)</button><button data-dev="miss5">Miss 5 nights (fading)</button><button data-dev="away">Away 10 nights</button><button data-dev="finish">Finish a constellation</button><button data-dev="shoot">Shooting star now</button><p>HAPTICS</p>${Object.keys(HX.P).filter(k => k !== 'line').map(k => `<button data-hx="${k}">${k}</button>`).join('')}<p>DATA</p><button data-dev="reset">Reset prototype</button>`; }
+<p>TONE</p>${TONES.map(([id, nm]) => `<button data-tonedev="${id}">${nm} ${S.tone === id ? '✓' : ''}</button>`).join('')}<p>ATLAS</p><button data-dev="collect">Demo: 3 collected</button><button data-dev="banner">Show backup banner</button><p>TONIGHT</p><button data-dev="newnight">Start a new night</button><button data-dev="miss2">Miss 2 nights (rest days)</button><button data-dev="miss5">Miss 5 nights (fading)</button><button data-dev="away">Away 10 nights</button><button data-dev="finish">Finish a constellation</button><button data-dev="history">Demo: 30 nights of history</button><button data-dev="shoot">Shooting star now</button><p>HAPTICS</p>${Object.keys(HX.P).filter(k => k !== 'line').map(k => `<button data-hx="${k}">${k}</button>`).join('')}<p>DATA</p><button data-dev="reset">Reset prototype</button>`; }
 devbtn.addEventListener('click', () => { const o = !dev.classList.contains('open'); dev.classList.toggle('open', o); devbtn.setAttribute('aria-expanded', o); if (o) dev.innerHTML = devHTML(); });
 dev.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.plat) { S.platform = b.dataset.plat; save(); dev.innerHTML = devHTML(); render(); return; }
@@ -1189,6 +1275,7 @@ dev.addEventListener('click', e => { const b = e.target.closest('button'); if (!
   if (s === 'miss2') { S.rest = {}; S.fading = {}; shift(3); return go('tonight'); }
   if (s === 'miss5') { S.rest = {}; S.fading = {}; shift(6); return go('tonight'); }
   if (s === 'away') { shift(11); return go('tonight'); }
+  if (s === 'history') { seed(); const nk = nightKey(); S.startedAt = keyDate(addNight(nk, -34)).getTime(); S.chosen.forEach((h, j) => { const p = [.85, .6, .45][j] || .5; S.litNights[h] = []; S.restNights[h] = []; for (let i = 34; i >= 1; i--) { const k = addNight(nk, -i); const r = Math.random(); if (r < p) S.litNights[h].push(k); else if (r < p + .06) S.restNights[h].push(k); } }); save(); return go('trends'); }
   if (s === 'finish') { seed(); const h = S.chosen[0]; S.today[h] = false; S.lit[h] = C[S.kept[h]].pts.length - 1; S.charge[h] = 0; save(); go('tonight'); return light(h); }
   if (s === 'banner') { S.backupAt = null; S.bannerSnooze = null; seed(); S.chosen.forEach(h => { if ((S.lit[h] || 0) < 2) S.lit[h] = 2; }); save(); return go('tonight'); }
   if (s === 'layer') { S.layerAt = 1; if (!Object.keys(S.collected).length) S.collected = {Triangulum:'12 NOV'}; }

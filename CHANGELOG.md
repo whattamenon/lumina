@@ -2,6 +2,36 @@
 
 Each push gets an entry here: what changed, why, and what to test. Newest first.
 
+## v0.1.6 — 3 Dec 2026 · How it works, undo, Trends, a fresher sky
+
+**Why:** feedback from the second day of testing.
+
+### Added
+- **How Lumina works**, a new onboarding screen after the splash. Its constellation lights as you read three beats (choose a habit, light a star each night, keep it), and it introduces rest days (“Life happens…”).
+- **Which star you lit:** every check-in now names the star, for example “Schedar is lit · Cassiopeia · 2nd of 5 stars”.
+- **Hold to undo:** hold a lit habit (0.8 s, a red drain shows progress) to undo tonight’s star. A tap still opens the detail page, and a completed constellation can’t be undone.
+- **Trends tab** (replaces Add in the nav):
+  - Nights kept, best streak and stars lit.
+  - A five-week star grid with your strongest weekday.
+  - Per habit: 30-night consistency %, a lit / rest / missed strip, current and best streak, and rest days left.
+- **Add a habit** moved to a + button in the Tonight header.
+- **Built by @whattamenon** on the splash and at the bottom of Settings.
+
+### Changed
+- **The constellation set:**
+  - Big Dipper (not an official constellation) is replaced by **Scorpius**, with its own story.
+  - Orion is simplified to its 8 main stars, now with names.
+  - The Atlas counts **x of 12**, and sky layers unlock at 1, 4, 8 and 12.
+- **Truly random draws:** crypto-random shuffling, never a kept or collected one, and never the same three as your last draw. Your first draw stays at 8 stars or fewer, for a quicker first win.
+- **Each day now ends at midnight** (was 04:00).
+- Learn more labels now sit outside the figure and skip crowded stars (Orion’s belt).
+
+### Test on your phone
+1. Settings → Reset prototype: splash → How Lumina works → choose habits.
+2. Light a habit: the star’s name appears. Hold it again to undo.
+3. Trends tab (dev panel → *Demo: 30 nights of history* fills it with sample data).
+4. Draw several times: three different constellations each time.
+
 ## v0.1.5 — 3 Dec 2026 · Splash, Learn more, reveal, reminders, Celestial tone
 
 **Why:** feedback from testing on the phone, plus fixes from a walkthrough of every flow as a new user.

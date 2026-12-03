@@ -8,11 +8,12 @@ A calm habit tracker for the night sky. Every check-in lights a real star, and f
 
 ## How it works
 - **Choose 1–3 habits** and draw a constellation card for each.
-- **Hold a habit to light tonight’s star.** A night runs until 04:00.
+- **Hold a habit to light tonight’s star.** Each day ends at midnight. Lit one by mistake? Hold it again to undo tonight’s star.
 - **Finish a constellation** to keep its card, then draw the next one.
 - **Two rest days a month** per habit are used automatically. With none left, the glow fades, but stars are never taken away.
 - **Away 7+ nights?** You’ll see a welcome back, and each check-in lights two stars that night.
-- **New sky layers** unlock at 1, 5, 12 and 88 constellations.
+- **New sky layers** unlock at 1, 4, 8 and 12 constellations (12 are in the app for now).
+- **Trends** shows nights kept, streaks, a five-week view and each habit’s last 30 nights.
 
 ## Project structure
 | Path | What it is |
