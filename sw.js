@@ -1,8 +1,8 @@
 /* Lumina service worker: works offline, updates on the next open.
    Bump VERSION on every release so phones pick up the new build. */
-const VERSION = 'v0.1.0';
+const VERSION = 'v0.1.1';
 const SHELL = `lumina-shell-${VERSION}`, FONTS = 'lumina-fonts';
-const PRECACHE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.svg'];
+const PRECACHE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-64.png'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('lumina-shell-') && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

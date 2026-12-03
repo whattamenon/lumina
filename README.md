@@ -21,7 +21,7 @@ A calm habit tracker for the night sky. Every check-in lights a real star, and f
 | `src/card-back.svg`, `src/card-front.svg` | Card artwork, inlined at build time |
 | `build.py` | Builds `index.html` from `src/` (Python 3, no dependencies) |
 | `index.html` | The built app that GitHub Pages serves. Don’t edit it by hand |
-| `manifest.webmanifest`, `icons/` | Install details and app icons (placeholder star until the logo is chosen) |
+| `manifest.webmanifest`, `icons/` | Install details and app icons (`icons/source.png` is the master artwork) |
 | `sw.js` | Service worker: offline support and updates |
 | `CHANGELOG.md` | What changed in each push |
 

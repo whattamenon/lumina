@@ -2,6 +2,21 @@
 
 Each push gets an entry here: what changed, why, and what to test. Newest first.
 
+## v0.1.1 — 3 Dec 2026 · App icon
+
+**Why:** the real Lumina icon replaces the placeholder star.
+
+### Changed
+- **App icon:** the gold serif L with an orbiting star, from `icons/source.png`.
+  - Clean versions are generated for every place the icon appears: a rounded icon for desktop/Windows (192, 512), a full-bleed maskable icon for Android with the mark inside the safe circle, an opaque iPhone home screen icon (180) and a favicon (64).
+  - The bevelled edge in the master artwork is removed, so launchers draw their own shape.
+- **Add to home screen sheet:** shows the new icon instead of the star tile.
+- **Offline cache:** bumped to `v0.1.1` so installed phones pick up the new icon.
+
+### Test on your phone
+1. If Lumina is already installed, open it once with a connection, close it, then reopen it. The icon in the launcher can take a while to refresh on Android; reinstalling shows it at once.
+2. Check that the icon fills the launcher's shape cleanly, with no dark ring or bright edge.
+
 ## v0.1.0 — 3 Dec 2026 · First upload
 
 **Why:** to test on a real phone. The artifact preview can’t install the app, work offline or vibrate.
