@@ -7,7 +7,7 @@ A calm habit tracker for the night sky. Every check-in lights a real star, and f
 > Status: prototype for friends testing (December 2026). It has no account and no server, and everything stays on your phone.
 
 ## How it works
-- **Choose 1–3 habits** and draw a constellation card for each.
+- **Choose 1–3 habits** and draw a constellation card for each. Add more later from the dashed *Add a habit* tile on Tonight.
 - **Hold a habit to light tonight’s star.** Each day ends at midnight. Lit one by mistake? Hold it again to undo tonight’s star.
 - **Finish a constellation** to keep its card, then draw the next one.
 - **Two rest days a month** per habit are used automatically. With none left, the glow fades, but stars are never taken away.

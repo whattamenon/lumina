@@ -337,6 +337,15 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 .tpct{font:500 30px/1 var(--disp);font-variant-numeric:tabular-nums}.tpct small{font-size:16px;color:var(--soft);margin-left:1px}
 .strip{display:grid;grid-template-columns:repeat(30,1fr);gap:3px}.strip i{height:18px;border-radius:3px;background:var(--edge)}.strip i.l{background:#f8f7ff;box-shadow:0 0 6px #f8f7ff44}.strip i.r{background:#a9c4ff44;box-shadow:inset 0 0 0 1px #a9c4ff}.strip i.t{background:none;box-shadow:inset 0 0 0 1px var(--line)}
 .tmeta{display:flex;justify-content:space-between;font:400 13px var(--sans);color:var(--soft)}.tmeta b{font:500 15px var(--sans);color:var(--text);font-variant-numeric:tabular-nums}
+
+.ghost-tile{display:flex;align-items:center;gap:16px;width:100%;min-height:64px;padding:0 16px;border-radius:16px;border:1px dashed var(--edge);background:none;color:var(--soft);font:inherit;cursor:pointer;transition:transform .15s var(--eo),border-color .2s ease}.ghost-tile:active{transform:scale(.97)}
+.gplus{width:36px;height:36px;border-radius:18px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--edge);flex:none}.gplus.on{box-shadow:inset 0 0 0 1px #a9c4ff88}
+.ghost-open{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:16px;background:var(--surf);box-shadow:0 0 0 1px #a9c4ff66,0 0 28px #a9c4ff1f;animation:gopen .32s var(--eo)}@keyframes gopen{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.ghost-open .chips{display:flex;gap:8px;flex-wrap:wrap}.sugg.on{background:var(--text);color:var(--bg)}
+.tinline{background:none;border:0;color:var(--text);font:500 15px var(--sans);width:96px;min-width:0;padding:6px 0;color-scheme:dark;font-variant-numeric:tabular-nums}.tinline::-webkit-calendar-picker-indicator{display:none}
+.btn.small-g{height:44px;width:auto;padding:0 18px;font-size:16px;flex:none}
+.screen.tn:has(.ghost-open){overflow-y:auto;padding-bottom:0;scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}.screen.tn:has(.ghost-open) .tabs{position:sticky;bottom:0;flex:none;margin-top:auto;z-index:6}.screen.tn:has(.ghost-open) .sky2{flex:none;height:0;min-height:0;margin:0;opacity:0}
+@media (prefers-reduced-motion: reduce){.ghost-open{animation:none}}
 </style>
 </head>
 <body>
@@ -770,8 +779,8 @@ function tonightHTML(mode, newFor) {
 ${done ? svgI('<path d="M5 12.5l4.5 4.5L19 7.5"/>', '#f8f7ff', 18).replace('<svg ', '<svg class="chk" ') : (guided ? `<svg class="ring" aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="#3a4766" stroke-width="2"/><circle class="p" cx="13" cy="13" r="10" fill="none" stroke="#a9c4ff" stroke-width="2" stroke-linecap="round" stroke-dasharray="62.8" stroke-dashoffset="62.8" transform="rotate(-90 13 13)"/></svg>` : (dbl ? `<span class="x2">${STARI.replace('currentColor', '#e2d2a2')}×2</span>` : '<span class="meta">Hold</span>'))}</span>
 <span class="week">${'<i></i>'.repeat(6)}<i class="${done ? 'l' : 't'}"></i></span></button>`; }).join('');
   const litN = S.chosen.filter(h => S.today[h]).length;
-  return `<div class="thead"><span class="date">${nd.txt}${mode === 'tonight' && !S.hint ? `<span class="litc"> · ${litN} OF ${n} LIT</span>` : ''}</span><div class="trow"><h1 style="font-size:40px;line-height:1">Tonight</h1>${mode === 'tonight' ? `<button class="addh" data-go="add" aria-label="Add a habit">${svgI('<path d="M12 5v14M5 12h14"/>', '#e8ecf5', 20)}</button>` : ''}</div></div>
-<section class="sky2" aria-label="Your sky"><div class="skyin"><svg aria-hidden="true" width="342" height="250" style="position:absolute;inset:0;overflow:visible">${grid}</svg>${consts}</div></section>${mode === 'tonight' && showBanner() && !S.restNote ? bannerHTML() : ''}<div class="tiles" id="tiles">${tiles}</div>`;
+  return `<div class="thead"><span class="date">${nd.txt}${mode === 'tonight' && !S.hint ? `<span class="litc"> · ${litN} OF ${n} LIT</span>` : ''}</span><div class="trow"><h1 style="font-size:40px;line-height:1">Tonight</h1></div></div>
+<section class="sky2" aria-label="Your sky"><div class="skyin"><svg aria-hidden="true" width="342" height="250" style="position:absolute;inset:0;overflow:visible">${grid}</svg>${consts}</div></section>${mode === 'tonight' && showBanner() && !S.restNote ? bannerHTML() : ''}<div class="tiles" id="tiles">${tiles}${mode === 'tonight' && S.chosen.length < 3 ? ghostTile() : ''}</div>`;
 }
 R.first = () => `<div class="screen first tn n${S.chosen.length}">${tonightHTML('first')}<div class="dim"></div>
 <div class="coach" id="coach" style="top:0;opacity:0"><b id="cb">Press and hold ${esc(S.chosen[0] || "your habit")}</b><span class="small" id="cs" style="color:var(--soft)">Keep holding until the ring fills.</span></div></div>`;
@@ -929,7 +938,14 @@ R.story = () => { const c = ATL.view, k = C[c], st = STORY[c] || ['', [FACT[c] |
 <div style="display:flex;gap:8px;padding:24px var(--p) 0;position:relative"><button class="btn2" id="replay" style="flex:1">Watch again</button><button class="btn" id="learnx2" style="flex:1">Done</button></div></div>`; };
 
 /* ---------- Add habit sheet ---------- */
-const ADD = {name: '', icon: null, time: '08:00', on: true};
+const ADD = {name: '', icon: null, time: '21:00', on: true, open: false};
+const PLUS = svgI('<path d="M12 5v14M5 12h14"/>', '#a9c4ff', 20);
+function ghostTile() { const n = S.chosen.length + 1;
+  if (!ADD.open) return `<button class="ghost-tile" id="ghostadd"><span class="gplus">${PLUS}</span><span style="flex:1;text-align:left;font-weight:500">Add a habit</span><span class="meta">${S.chosen.length} of 3</span></button>`;
+  return `<div class="ghost-open" role="group" aria-label="New habit"><div style="display:flex;align-items:center;gap:12px"><span class="gplus on">${PLUS}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:500">${['', 'A first habit', 'A second habit', 'A third habit'][n]}</span><span class="meta">${n} of 3</span></span><button class="iconbtn" id="ghostx" aria-label="Close" style="margin:-8px -8px -8px 0">${svgI('<path d="M7 7l10 10M17 7L7 17"/>', '#8c97ad', 16)}</button></div>
+<input id="addname" class="field" value="${esc(ADD.name)}" placeholder="What will you keep?" maxlength="24" autocomplete="off" aria-label="Habit name">
+<div class="chips">${SUGG.filter(x => !S.chosen.includes(x)).slice(0, 4).map(x => `<button class="sugg ${ADD.name === x ? 'on' : ''}" data-sugg="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+<div style="display:flex;align-items:center;gap:12px;justify-content:space-between"><label class="small" style="display:flex;align-items:center;gap:6px;color:var(--soft);min-width:0">${svgI('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', '#8c97ad', 18)}<input type="time" id="addtime" value="${ADD.time}" aria-label="Reminder time" class="tinline"></label><button class="btn gilt small-g" id="adddraw" ${ADD.name.trim() ? '' : 'aria-disabled="true"'}>${STARI.replace('currentColor', '#e2d2a2')}Draw a card</button></div></div>`; }
 const ADD_ICONS = ['star','Walk','Run','Journaling','Drink water','Music','Leaf','Sleep by 11'];
 R.add = () => { const full = S.chosen.length >= 3;
   const body = full ? `<div style="display:flex;flex-direction:column;gap:8px"><span style="font:500 28px/1.1 var(--disp)">Three habits for now</span><p class="body" style="margin:0">Pause or finish one to add another. Fewer habits, brighter stars.</p></div><button class="btn" data-go="tonight">Got it</button>`
@@ -1103,7 +1119,7 @@ function go(s) {
 }
 let lastScreen = '';
 function render() { const fid = document.activeElement && document.activeElement.id; app.innerHTML = (R[S.screen] || R.welcome)(); if (fid === 'editname') { const i = $('#editname'); i && (i.focus(), i.setSelectionRange(i.value.length, i.value.length)); }
-  if (fid === 'addname') { const i = $('#addname'); i && (i.focus(), i.setSelectionRange(i.value.length, i.value.length)); } if (S.screen !== lastScreen && !REDUCED) { app.firstElementChild.classList.add('enter'); countUp(); } lastScreen = S.screen; bindHold(); fitSky(); if (S.screen === 'first') placeCoach(); if (S.screen === 'tonight' && S.hint) placeHint(); if (S.screen === 'welcome' && !S.splashSeen) setTimeout(() => { S.splashSeen = true; save(); }, 3200); if (S.screen === 'draw' && D && !D.flipped && !D.dealt) { D.dealt = true; dealIn(); } }
+  if (fid === 'addname') { const i = $('#addname'); i && (i.focus(), i.setSelectionRange(i.value.length, i.value.length)); } if (S.screen !== lastScreen && !REDUCED) { app.firstElementChild.classList.add('enter'); countUp(); } lastScreen = S.screen; bindHold(); fitSky(); if (ADD.open && S.screen === 'tonight') { const g = app.querySelector('.ghost-open'); g && requestAnimationFrame(() => g.scrollIntoView({block: 'end'})); } if (S.screen === 'first') placeCoach(); if (S.screen === 'tonight' && S.hint) placeHint(); if (S.screen === 'welcome' && !S.splashSeen) setTimeout(() => { S.splashSeen = true; save(); }, 3200); if (S.screen === 'draw' && D && !D.flipped && !D.dealt) { D.dealt = true; dealIn(); } }
 function fitSky() { app.querySelectorAll('.sky2 .skyin').forEach(el => { const box = el.parentElement, h = box.clientHeight, w = box.clientWidth; if (!h || !w) return; const k = Math.min(1, h / 250, w / 342); el.style.setProperty('--k', k.toFixed(3)); }); }
 function placeHint() { const hi = $('#hint'), tl = app.querySelector('.tiles'), sc = app.firstElementChild; if (!hi || !tl || !sc) return;
   requestAnimationFrame(() => { const sr = sc.getBoundingClientRect(), tr = tl.getBoundingClientRect(); hi.style.top = Math.max(8, tr.top - sr.top - hi.offsetHeight + 4) + 'px'; hi.style.opacity = 1; }); }
@@ -1168,10 +1184,12 @@ app.addEventListener('click', e => { const sp = e.target.closest('#splash'); if 
   if (t.dataset.cancelreset) return animateOut(() => { confirmReset = false; render(); });
   if (t.id === 'resetyes') { confirmReset = false; S = fresh(); D = null; save(); return go('welcome'); }
   if (t.dataset.open) return openAtlas(t.dataset.open);
+  if (t.id === 'ghostadd') { ADD.open = true; ADD.name = ''; render(); const i = $('#addname'); i && i.focus({preventScroll: true}); const g = app.querySelector('.ghost-open'); g && g.scrollIntoView({block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth'}); return; }
+  if (t.id === 'ghostx') { ADD.open = false; ADD.name = ''; return render(); }
   if (t.dataset.sugg) { ADD.name = t.dataset.sugg; return render(); }
   if (t.dataset.icon) { ADD.icon = t.dataset.icon; return render(); }
   if (t.id === 'addsw') { ADD.on = !ADD.on; HX.play(ADD.on ? 'on' : 'off', {gesture: true}); return render(); }
-  if (t.id === 'adddraw') { const v = ADD.name.trim(); if (!v || S.chosen.length >= 3) return; if (!SUGG.includes(v) && !S.habits.includes(v)) S.habits.push(v); S.chosen.push(v); S.icons[v] = ADD.icon || (ICON[v] ? v : 'star'); S.rem[v] = {on: ADD.on, time: ADD.time}; S.draw = S.chosen.length - 1; S.drawMode = 'add'; D = null; save(); S.screen = 'add'; return go('draw'); }
+  if (t.id === 'adddraw') { const v = ADD.name.trim(); if (!v || S.chosen.length >= 3) return; if (!SUGG.includes(v) && !S.habits.includes(v)) S.habits.push(v); S.chosen.push(v); S.icons[v] = ADD.icon || (ICON[v] ? v : 'star'); S.rem[v] = {on: ADD.on, time: ADD.time}; S.draw = S.chosen.length - 1; S.drawMode = 'add'; D = null; ADD.open = false; ADD.name = ''; save(); S.screen = 'add'; return go('draw'); }
   if (t.id === 'haprow') { S.haptics = S.haptics === false; save(); render(); if (S.haptics) HX.play('on', {gesture: true}); return; }
   if (t.id === 'testnote') { notify('Lumina', 'This is how a reminder will look.', 'lumina-test').then(ok => toast(ok ? 'Test sent' : 'Couldn’t show a notification')); return; }
   if (t.id === 'askperm') { try { Notification.requestPermission().then(() => render()); } catch(e) {} return; }

@@ -2,6 +2,25 @@
 
 Each push gets an entry here: what changed, why, and what to test. Newest first.
 
+## v0.1.7 — 3 Dec 2026 · Add a habit, in place
+
+**Why:** option B from the canvas was picked.
+
+### Changed
+- **Add a habit** is now a dashed tile under your habits on Tonight (“Add a habit · 2 of 3”), not a + button.
+  - Tapping it expands it in place: name, four suggestions, a reminder time and a Gilt **Draw a card** button. The sky folds away to make room.
+  - The tile is hidden once you have three habits, so the limit never shows up as an error.
+  - Close (×) collapses it again.
+- Offline cache bumped to `v0.1.7`.
+
+### Checked before this push
+Every flow was run in a phone-sized browser (360×640, 360×740, 390×844), with no page errors:
+- first run, card draw and randomness, first star, Tonight fit
+- hold to light and hold to undo, star names
+- rest days and fading, welcome back, completion reveal
+- Atlas pages, Learn more and stories, Trends
+- reminders, backup/restore, damaged-data recovery, haptic patterns
+
 ## v0.1.6 — 3 Dec 2026 · How it works, undo, Trends, a fresher sky
 
 **Why:** feedback from the second day of testing.
