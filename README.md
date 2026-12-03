@@ -1,0 +1,38 @@
+# Lumina
+
+A calm habit tracker for the night sky. Every check-in lights a real star, and finished habits become real constellations you keep.
+
+**Try it:** https://whattamenon.github.io/lumina/ — open it on your phone and choose *Add to Home screen* (Android: Chrome menu → *Install app*; iPhone: Safari → Share → *Add to Home Screen*).
+
+> Status: prototype for friends testing (December 2026). It has no account and no server, and everything stays on your phone.
+
+## How it works
+- **Choose 1–3 habits** and draw a constellation card for each.
+- **Hold a habit to light tonight’s star.** A night runs until 04:00.
+- **Finish a constellation** to keep its card, then draw the next one.
+- **Two rest days a month** per habit are used automatically. With none left, the glow fades, but stars are never taken away.
+- **Away 7+ nights?** You’ll see a welcome back, and each check-in lights two stars that night.
+- **New sky layers** unlock at 1, 5, 12 and 88 constellations.
+
+## Project structure
+| Path | What it is |
+|---|---|
+| `src/template.html` | The whole app: markup, styles and script |
+| `src/card-back.svg`, `src/card-front.svg` | Card artwork, inlined at build time |
+| `build.py` | Builds `index.html` from `src/` (Python 3, no dependencies) |
+| `index.html` | The built app that GitHub Pages serves. Don’t edit it by hand |
+| `manifest.webmanifest`, `icons/` | Install details and app icons (placeholder star until the logo is chosen) |
+| `sw.js` | Service worker: offline support and updates |
+| `CHANGELOG.md` | What changed in each push |
+
+## Develop
+```bash
+python3 build.py              # rebuild index.html after editing src/
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+Before each release, bump `VERSION` in `sw.js` so installed phones pick up the new build. Tap **SCREENS** (top right) for the dev panel: jump to any screen, simulate missed nights, and try each haptic pattern.
+
+## Platform notes
+- **Haptics:** Android Chrome. iPhone Safari gives only single ticks on taps. Vibration is blocked inside embedded previews, so test on the live site.
+- **Reminders:** the screens are designed, but notifications don’t fire yet (this needs Web Push).
+- **Data:** stored in this browser’s local storage. Use *Settings → Back up your sky* to save a file; *Restore from backup* brings it back.

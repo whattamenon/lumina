@@ -1,0 +1,29 @@
+# Changelog
+
+Each push gets an entry here: what changed, why, and what to test. Newest first.
+
+## v0.1.0 — 3 Dec 2026 · First upload
+
+**Why:** to test on a real phone. The artifact preview can’t install the app, work offline or vibrate.
+
+### Added
+- **The app**, moved over from the prototype artifact: first run, card draw, Tonight, constellation detail, Sky Atlas, add/edit/delete habit, settings, backup banner, new sky layers, splash.
+- **Install and offline:** `manifest.webmanifest`, app icons (a placeholder gold star until the logo is chosen) and `sw.js`. The app opens offline after the first visit, and installed phones update on their next open.
+- **Night model:** each night ends at 04:00. Rollover happens on open, on return to the app, and every minute.
+- **Missed nights:** two rest days a month per habit, used automatically, with a note on Tonight. With none left the constellation fades, and tapping it opens the fading sheet. Away 7+ nights shows the welcome-back sheet and ×2 stars that night.
+- **Constellation complete:** keepsake card screen, Share/Save as a 1080×1920 image, “Draw your next constellation”, then a new sky layer if one is due.
+- **Haptics (Android):** swell while holding, ignite with a ringing tail, a pattern that travels along the line to each new star, card deal ticks, flip whoosh, keep “seal”, reshuffle riffle, completion swell with sparkles, a faint flick for shooting stars (at most every 20 s), switch clicks. On/off in Settings. Each pattern can be tried from the dev panel.
+- **Data safety:** versioned storage (`lumina-v1`, migrates the old `zora-proto` data); damaged data is kept aside instead of wiped; backup saves a JSON file; restore with a confirm step; warning when storage is full; open tabs stay in sync; “Copy diagnostics” in Settings.
+- **Button system:** Moonlight (everyday), Gilt (card moments), Aurora (rare reveals), Ring, Constellation (reshuffle), star switches.
+
+### Known gaps
+- Reminders don’t send notifications yet (needs Web Push).
+- The dev panel is visible to everyone, which is on purpose for testing.
+- iPhone: no vibration patterns, and Safari may clear data for an app that isn’t installed, so install it to the Home Screen.
+
+### Test on your phone
+1. Open the site in Chrome on Android and install it.
+2. Run first run through to the first star: feel the swell and the ignite.
+3. Dev panel → *Miss 2 nights*, *Miss 5 nights*, *Away 10 nights*, *Finish a constellation*.
+4. Dev panel → Haptics: try each pattern and note which feel too strong or too weak.
+5. Turn on airplane mode and reopen the installed app: it should still load.
