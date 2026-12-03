@@ -23,6 +23,8 @@ A calm habit tracker for the night sky. Every check-in lights a real star, and f
 | `index.html` | The built app that GitHub Pages serves. Don’t edit it by hand |
 | `manifest.webmanifest`, `icons/` | Install details and app icons (`icons/source.png` is the master artwork) |
 | `sw.js` | Service worker: offline support and updates |
+| `brand/wordmark.svg` | Master Lumina wordmark (animated on the splash) |
+| `tools/make_icons.py` | Regenerates every app icon from `icons/source.png` (needs Pillow) |
 | `CHANGELOG.md` | What changed in each push |
 
 ## Develop

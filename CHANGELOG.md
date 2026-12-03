@@ -2,6 +2,27 @@
 
 Each push gets an entry here: what changed, why, and what to test. Newest first.
 
+## v0.1.3 — 3 Dec 2026 · Wordmark splash, white-star icon
+
+**Why:** the brand wordmark and the updated icon replace the stand-ins.
+
+### Changed
+- **Splash:** the Lumina wordmark (`brand/wordmark.svg`) replaces the typed name and the old halo, as inline SVG (no extra download). The sequence runs about 2.6 s, and tapping skips it:
+  1. The star ignites with a spring and a bloom of light (0.35 s).
+  2. Its orbit sweeps in around it (0.95 s).
+  3. L-U-M-I-N-A rise out of a soft blur one after another (from 1.45 s).
+  4. The tagline and the Begin button follow.
+  5. Afterwards the star breathes gently.
+  Reduce Motion shows the finished wordmark straight away. The wordmark’s inner-shadow filters were dropped: they’re invisible at phone size and cost rendering time.
+- **App icon:** new master with a white star (`icons/source.png`). Every size was regenerated, including the install sheet tile.
+
+### Added
+- `tools/make_icons.py`: one command rebuilds all icons from the master artwork.
+
+### Test on your phone
+1. Settings → Reset prototype to see the splash again from the start. Check that the star, orbit and letters land in that order without stutter.
+2. Reinstall Lumina (or wait for the launcher to refresh) to see the white-star icon.
+
 ## v0.1.2 — 3 Dec 2026 · First-star fix, card feel
 
 **Why:** feedback from the first test on a phone.
